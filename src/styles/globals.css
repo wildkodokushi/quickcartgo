@@ -1,0 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-white);
+    background-color: var(--color-black);
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    padding-inline: var(--container-padding-x);
+    margin: 0 auto;
+}
+
+a, button {
+    font-family: inherit;
+    color: inherit;
+    text-decoration: none;
+}
