@@ -2,6 +2,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { BASE_URL } from "../api/api"
 import { useParams } from "react-router"
 import { Button } from "./Button"
+import Counter from "./Counter"
+import { useState } from "react"
 
 type Product = {
     id: number
@@ -24,6 +26,8 @@ async function getProductById(id: number): Promise<Product> {
 }
 
 export default function ProductDetails() {
+    const [count, setCount] = useState(0)
+
     const { id } = useParams()
     const queryClient = useQueryClient()
 
@@ -38,7 +42,7 @@ export default function ProductDetails() {
     })
 
     return (
-        <div className="container h-[75vh] flex items-center jusctify-center">
+        <div className="container h-[75vh] flex items-center">
             <div className="flex gap-2">
                 <img src={product?.image} alt={product?.title} />
                 <div className="flex flex-col gap-5 !py-10">
@@ -52,9 +56,18 @@ export default function ProductDetails() {
                     </div>
                     <div className="flex justify-between !mt-auto">
                         {product?.price}
-                        <Button variant='secondary'>
-                            Добавить в корзину
-                        </Button>
+                        {count === 0 && 
+                            <Button 
+                                variant='secondary'
+                                onClick={() => setCount(1)}
+                                
+                            >
+                                Добавить в корзину
+                            </Button>
+                        }
+                        {count > 0 && 
+                            <Counter count={count} setCount={setCount} />
+                        }
                     </div>
                 </div>
             </div>
