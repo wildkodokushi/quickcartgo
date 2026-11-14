@@ -1,10 +1,5 @@
 import { Outlet } from "react-router";
-
-import Header from "./Header";
-
-// import Loader from "../ui/Loader";
-
-// import { Suspense } from "react";
+import Header from "../layout/Header";
 
 export default function App() {
     return (
