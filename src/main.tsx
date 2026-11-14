@@ -5,8 +5,8 @@ import { createRoot } from 'react-dom/client'
 
 import App from './components/App.tsx'
 import UserPage from './components/UserPage.tsx'
-import PostsPage from './components/PostsPage.tsx'
-import PostDetails from './components/PostDetails.tsx'
+import ProductPage from './components/ProductPage.tsx'
+import PostDetails from './components/ProductDetails.tsx'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -29,8 +29,8 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route path='/' element={<App />}>
             <Route path='/users' element={<UserPage />} />
-            <Route path='/posts' element={<PostsPage />} />
-            <Route path='/posts/:id' element={<PostDetails />} />
+            <Route path='/product' element={<ProductPage />} />
+            <Route path='/product/:id' element={<PostDetails />} />
           </Route>
         </Routes>
       </BrowserRouter>
