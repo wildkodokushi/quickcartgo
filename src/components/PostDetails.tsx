@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query"
 import { BASE_URL } from "../api/api"
 import { useParams } from "react-router"
 
@@ -20,10 +20,16 @@ async function getPostById(id: number): Promise<Post> {
 
 export default function PostDetails() {
     const { id } = useParams()
+    const queryClient = useQueryClient()
 
     const { data: post } = useQuery({
         queryKey: ['post', id],
-        queryFn: () => getPostById(Number(id))
+        queryFn: () => getPostById(Number(id)),
+        placeholderData: () => {
+            const posts = queryClient.getQueryData<Post[]>(['posts'])
+            
+            return posts?.find((post: Post) => post.id === Number(id)) 
+        }
     })
 
     return (
