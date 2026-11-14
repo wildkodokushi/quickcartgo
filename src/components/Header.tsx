@@ -12,7 +12,7 @@ export default function Header() {
                 <nav className="max-w-max !ml-auto">
                     <ul className="flex gap-10">
                         {NAV_LINKS.map(link => (
-                            <li>
+                            <li key={link.label}>
                                 <Link to={link.href} className="hover:!text-blue-500">
                                     {link.label}
                                 </Link>
