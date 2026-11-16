@@ -11,18 +11,19 @@ type Product = {
     price: number
     description: string
     category: string
+    stock: number
     images: string[]
 }
 
 
 async function getProductById(id: number): Promise<Product> {
-    const response = await fetch(`${BASE_URL}/products/${id}`)
+    const res = await fetch(`${BASE_URL}/products/${id}`)
 
-    if(!response.ok) {
-        throw new Error(`Error: ${response.status}`)
+    if(!res.ok) {
+        throw new Error(`Error: ${res.status}`)
     }
 
-    return response.json()
+    return res.json()
 }
 
 export default function ProductDetails() {
@@ -35,9 +36,9 @@ export default function ProductDetails() {
         queryKey: ['product', id],
         queryFn: () => getProductById(Number(id)),
         placeholderData: () => {
-            const posts = queryClient.getQueryData<Product[]>(['product'])
+            const product = queryClient.getQueryData<Product[]>(['product'])
             
-            return posts?.find((post: Product) => post.id === Number(id)) 
+            return product?.find((post: Product) => post.id === Number(id)) 
         }
     })
 
@@ -63,6 +64,10 @@ export default function ProductDetails() {
                     </div>
                     <div>
                         <span className="font-bold">Категория: <span className="text-blue-700">{product?.category}</span></span>
+                    </div>
+                    <div>
+                        <span className="font-bold">Остаток:</span>
+                        <span>{product?.stock}</span>
                     </div>
                     <div className="flex justify-between !mt-auto">
                         {product?.price}
