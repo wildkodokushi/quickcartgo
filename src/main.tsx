@@ -4,7 +4,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import App from './components/App.tsx'
-import ProductPage from './components/ProductPage.tsx'
+import ProductsPage from './components/ProductsPage.tsx'
 import PostDetails from './components/ProductDetails.tsx'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -27,7 +27,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<App />}>
-            <Route path='/products' element={<ProductPage />} />
+            <Route path='/products' element={<ProductsPage />} />
             <Route path='/product/:id' element={<PostDetails />} />
           </Route>
         </Routes>
