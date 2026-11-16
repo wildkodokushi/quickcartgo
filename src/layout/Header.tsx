@@ -2,14 +2,12 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 
 const NAV_LINKS = [
-    { href: '/users', label: 'users'},
     { href: '/products', label: 'product'},
 ]
 
 export default function Header() {
     const [bg, setBg] =  useState(false)
 
-    
     useEffect(() => {
         const handlerScroll = () => setBg(window.scrollY >= 100)
 
