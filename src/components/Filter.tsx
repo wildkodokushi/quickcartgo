@@ -17,16 +17,6 @@ async function getAllCategories(): Promise<Category[]> {
     return res.json()
 }
 
-// async function getCategoryByName(name: string) {
-//     const res = await fetch(`${BASE_URL}/products/category/${name}`)
-
-//     if(!res.ok) {
-//         throw new Error(`ERROR: ${res.status}`)
-//     }
-
-//     return res.json()
-// }
-
 export default function Filter() {
     const [searchParams, setSearchParams] = useSearchParams()
 
@@ -47,11 +37,6 @@ export default function Filter() {
             setSearchParams({ category: value })
         }
     }
-
-    // const { data: category } = useQuery({
-    //     queryKey: ['category', searchName],
-    //     queryFn: () => getCategoryByName(String(searchName))
-    // })
 
     return (
         <select 

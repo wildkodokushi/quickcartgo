@@ -11,7 +11,6 @@ type Product = {
     price: number
     description: string
     category: string
-    stock: number
     images: string[]
 }
 
@@ -57,17 +56,13 @@ export default function ProductDetails() {
                     ))}
                 </ul>
                 <div className="flex flex-col gap-5 !py-10">
-                    <h1 className="text-xl font-extrabold">{product?.title}</h1>
+                    <h1 className="text-xl">{product?.title}</h1>
                     <div>
-                        <span className="font-bold">Описание:</span>
+                        <h3>Описание:</h3>
                         <p>{product?.description}</p>
                     </div>
                     <div>
-                        <span className="font-bold">Категория: <span className="text-blue-700">{product?.category}</span></span>
-                    </div>
-                    <div>
-                        <span className="font-bold">Остаток:</span>
-                        <span>{product?.stock}</span>
+                        <h3>Категория: <span className="text-blue-700">{product?.category}</span></h3>
                     </div>
                     <div className="flex justify-between !mt-auto">
                         {product?.price}
