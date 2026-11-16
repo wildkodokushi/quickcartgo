@@ -8,9 +8,25 @@ import { useState } from "react"
 type Product = {
     id: number
     title: string
-    price: number
     description: string
     category: string
+    price: number
+    discountPercentage: number
+    rating: number
+    tags: string[]
+    brand: string
+    sku: string
+    weight: number
+    dimensions: {
+        width: number
+        height: number
+        depth: number
+    }
+    warrantyInformation: string
+    shippingInformation: string
+    availabilityStatus: string
+    reviews: string[]
+    returnPolicy: string
     images: string[]
 }
 
@@ -41,21 +57,31 @@ export default function ProductDetails() {
         }
     })
 
+    // const discountedPrice = (Number(product?.price) * (1 - Number(product?.discountPercentage) / 100)).toFixed(2)
+
     return (
         <div className="container h-[75vh] flex items-center">
-            <div className="flex gap-2">
-                <ul className="grid grid-cols-2">
-                    {product?.images?.map((image, index) => (
-                        <li key={index} >
-                            <img 
-                                src={image} 
-                                alt={product?.title} 
-                                className="max-w-50"    
-                            />
-                        </li>
-                    ))}
-                </ul>
-                <div className="flex flex-col gap-5 !py-10">
+            <div className="flex justify-between gap-2 w-full">
+                <div className="max-w-75 relative">
+                    {count > 0 && (
+                        <div className="w-full h-full flex justify-center items-center absolute bg-blue-700/20">
+                            <span className="text-[48px]">
+                                {count}
+                            </span>
+                        </div>
+                    )}
+                    <ul className={`grid ${product?.images?.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                        {product?.images?.map((image, index) => (
+                            <li key={index} >
+                                <img 
+                                    src={image} 
+                                    alt={product?.title}    
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div className="flex flex-col gap-5 !py-10 max-w-200">
                     <h1 className="text-xl">{product?.title}</h1>
                     <div>
                         <h3>Описание:</h3>
@@ -65,7 +91,12 @@ export default function ProductDetails() {
                         <h3>Категория: <span className="text-blue-700">{product?.category}</span></h3>
                     </div>
                     <div className="flex justify-between !mt-auto">
-                        {product?.price}
+                        <span>
+                            {/* <span className="line-through opacity-50">
+                                {discountedPrice} 
+                            </span> */}
+                            <span> {product?.price} $</span>
+                        </span>
                         {count === 0 ? (
                             <Button 
                                 variant='secondary'

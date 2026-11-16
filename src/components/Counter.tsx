@@ -6,6 +6,8 @@ import { useParams } from "react-router"
 
 type ProductStock = {
     stock: number
+    price: number
+    discountPercentage: number
 }
 
 type CounterProps = {
@@ -43,17 +45,17 @@ export default function Counter({ count, setCount }: CounterProps) {
     }
 
     return (
-        <span className="flex items-center gap-3">
+        <span className="flex items-center gap-3 bg-blue-700/50 rounded-full">
             <Button 
-                className="bg-transparent hover:bg-inherit"
+                className="bg-transparent hover:bg-transparent text-[35px]"
                 onClick={handleDecrement}
                 disabled={count <= 0}
             >
                 -
             </Button>
-            <span>{count}</span>
+            <span>{Number(product?.price) * count}</span>
             <Button 
-                className="bg-transparent hover:bg-inherit"
+                className="bg-transparent hover:bg-transparent text-[35px]"
                 onClick={handleIncrement}
                 disabled={isLoading || count >= limit}
             >
