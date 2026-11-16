@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Button } from "./Button";
 import { BASE_URL } from "../api/api";
 import Loader from "../ui/Loader";
+import Filter from "./Filter";
 
 type Product = {
     id: number
@@ -19,8 +20,12 @@ interface ProductsResponse {
     limit: number
 }
 
-async function getProduct(): Promise<Product[]> {
-    const res = await fetch(`${BASE_URL}/products`)
+async function getProducts(category: string): Promise<Product[]> {
+    const url = category === 'all'
+        ? `${BASE_URL}/products`
+        : `${BASE_URL}/products/category/${category}`
+
+    const res = await fetch(url)
 
     if(!res.ok) {
         throw new Error(`ERROR: ${res.status}`)
@@ -32,20 +37,25 @@ async function getProduct(): Promise<Product[]> {
 }
 
 
-function ProductList() {
-    // const queryClient = useQueryClient()
+function ProductsList() {
+    const [searchParams] = useSearchParams()
+    const currentCategory = searchParams.get('category') || 'all'
 
-    const { data: product, isPending } = useQuery({
-        queryKey: ['products'],
-        queryFn: getProduct,
+    const { data: products, isLoading, isError } = useQuery({
+        queryKey: ['products', currentCategory],
+        queryFn: () => getProducts(currentCategory),
         retry: false,
     })
 
     return (
         <section className="container">
+            <Filter />
             <ul className="grid grid-cols-3 gap-2">
-                {isPending && <Loader />}
-                {product?.map((item) =>
+
+                {isLoading && <Loader />}
+                {isError && <div>Загрузка товаров...</div>}
+
+                {products?.map((item) =>
                     <Link to={`/product/${item.id}`} key={item.id}>
                         <li className="bg-gray-800/80 border border-gray-700/80 rounded-xl flex flex-col justify-between !p-4 h-full transition-all duration-200 hover:border-gray-600 hover:shadow-lg hover:shadow-black/40">
                             <div>
@@ -88,8 +98,8 @@ function ProductList() {
 }
 
 
-export default function ProductPage() {
+export default function ProductsPage() {
     return (
-        <ProductList />
+        <ProductsList />
     )
 }
