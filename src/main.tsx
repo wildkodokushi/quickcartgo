@@ -4,7 +4,6 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import App from './components/App.tsx'
-import UserPage from './components/UserPage.tsx'
 import ProductPage from './components/ProductPage.tsx'
 import PostDetails from './components/ProductDetails.tsx'
 
@@ -28,8 +27,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<App />}>
-            <Route path='/users' element={<UserPage />} />
-            <Route path='/product' element={<ProductPage />} />
+            <Route path='/products' element={<ProductPage />} />
             <Route path='/product/:id' element={<PostDetails />} />
           </Route>
         </Routes>
