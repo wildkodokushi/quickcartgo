@@ -3,7 +3,7 @@ import { Link } from "react-router"
 
 const NAV_LINKS = [
     { href: '/users', label: 'users'},
-    { href: '/product', label: 'product'},
+    { href: '/products', label: 'product'},
 ]
 
 export default function Header() {
