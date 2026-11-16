@@ -11,7 +11,7 @@ type Product = {
     price: number
     description: string
     category: string
-    image: string
+    images: string[]
 }
 
 
@@ -32,7 +32,7 @@ export default function ProductDetails() {
     const queryClient = useQueryClient()
 
     const { data: product } = useQuery({
-        queryKey: ['post', id],
+        queryKey: ['product', id],
         queryFn: () => getProductById(Number(id)),
         placeholderData: () => {
             const posts = queryClient.getQueryData<Product[]>(['product'])
@@ -44,7 +44,17 @@ export default function ProductDetails() {
     return (
         <div className="container h-[75vh] flex items-center">
             <div className="flex gap-2">
-                <img src={product?.image} alt={product?.title} />
+                <ul className="grid grid-cols-2">
+                    {product?.images?.map((image, index) => (
+                        <li key={index} >
+                            <img 
+                                src={image} 
+                                alt={product?.title} 
+                                className="max-w-50"    
+                            />
+                        </li>
+                    ))}
+                </ul>
                 <div className="flex flex-col gap-5 !py-10">
                     <h1 className="text-xl font-extrabold">{product?.title}</h1>
                     <div>
@@ -56,7 +66,7 @@ export default function ProductDetails() {
                     </div>
                     <div className="flex justify-between !mt-auto">
                         {product?.price}
-                        {count === 0 && 
+                        {count === 0 ? (
                             <Button 
                                 variant='secondary'
                                 onClick={() => setCount(1)}
@@ -64,10 +74,9 @@ export default function ProductDetails() {
                             >
                                 Добавить в корзину
                             </Button>
-                        }
-                        {count > 0 && 
+                        ) : (
                             <Counter count={count} setCount={setCount} />
-                        }
+                        )}
                     </div>
                 </div>
             </div>

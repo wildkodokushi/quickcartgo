@@ -8,27 +8,35 @@ type Product = {
     id: number
     title: string
     price: number
-    description: string
     category: string
-    image: string
+    images: string[]
+}
+
+interface ProductsResponse {
+    products: Product[]
+    total: number
+    skip: number
+    limit: number
 }
 
 async function getProduct(): Promise<Product[]> {
-    const response = await fetch(`${BASE_URL}/products`)
+    const res = await fetch(`${BASE_URL}/products`)
 
-    if(!response.ok) {
-        throw new Error(`ERROR: ${response.status}`)
+    if(!res.ok) {
+        throw new Error(`ERROR: ${res.status}`)
     }
 
-    return response.json()
+    const data: ProductsResponse = await res.json()
+
+    return data.products
 }
 
 
 function ProductList() {
     // const queryClient = useQueryClient()
 
-    const { data: product, isFetching, isLoading, isPending } = useQuery({
-        queryKey: ['product'],
+    const { data: product, isPending } = useQuery({
+        queryKey: ['products'],
         queryFn: getProduct,
         retry: false,
     })
@@ -36,20 +44,21 @@ function ProductList() {
     return (
         <section className="container">
             <ul className="grid grid-cols-3 gap-2">
-                {isFetching && <Loader />}
-                {isLoading && <Loader />}
                 {isPending && <Loader />}
                 {product?.map((item) =>
                     <Link to={`/product/${item.id}`} key={item.id}>
                         <li className="bg-gray-800/80 border border-gray-700/80 rounded-xl flex flex-col justify-between !p-4 h-full transition-all duration-200 hover:border-gray-600 hover:shadow-lg hover:shadow-black/40">
                             <div>
                                 <div className="relative flex items-center justify-center bg-white rounded-lg !p-4 h-56 overflow-hidden">
-                                    <img
-                                        src={item.image}
-                                        alt={item.title}
-                                        title={item.title}
-                                        className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
-                                    />
+                                    {item.images?.map((image, index) => (
+                                        <img
+                                            key={index}
+                                            src={image}
+                                            alt={item.title}
+                                            title={item.title}
+                                            className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
+                                        />
+                                    ))}
                                     <span className="absolute bg-red-700 text-white text-xs font-medium !px-2.5 !py-1 rounded-md right-2.5 top-2.5 shadow-sm">
                                         {item.category}
                                     </span>
