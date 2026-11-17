@@ -11,6 +11,7 @@ type Product = {
     description: string
     category: string
     price: number
+    stock: number
     discountPercentage: number
     rating: number
     tags: string[]
@@ -97,17 +98,10 @@ export default function ProductDetails() {
                             </span> */}
                             <span> {product?.price} $</span>
                         </span>
-                        {count === 0 ? (
-                            <Button 
-                                variant='secondary'
-                                onClick={() => setCount(1)}
-                                
-                            >
-                                Добавить в корзину
-                            </Button>
-                        ) : (
-                            <Counter count={count} setCount={setCount} />
-                        )}
+                        <Counter 
+                            price={Number(product?.price)}
+                            stock={Number(product?.stock)}
+                        />
                     </div>
                 </div>
             </div>

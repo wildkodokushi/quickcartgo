@@ -1,13 +1,21 @@
 import { Outlet } from "react-router";
-import Header from "../layout/Header";
+// import Header from "../layout/Header";
+import Order from "./Order";
+import Filter from "./Filter";
 
 export default function App() {
     return (
-        <>
-            <Header />
-            <main>
-                <Outlet />
-            </main>
-        </>
+        <div className="flex flex-col min-h-dvh text-neutral-900">
+            {/* <Header /> */}
+            <div className="flex items-start flex-1 !mx-auto !p-10">
+                <Filter />
+                <main className="!mx-4 bg-white rounded-2xl">
+                    <div className="max-w-[1280px] mx-auto !p-4">
+                        <Outlet />
+                    </div>
+                </main>
+                <Order />
+            </div>
+        </div>
     )
 }

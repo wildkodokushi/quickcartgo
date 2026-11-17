@@ -1,17 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router";
-import { Button } from "./Button";
+import { Link, useParams, useSearchParams } from "react-router";
 import { BASE_URL } from "../api/api";
 import Loader from "../ui/Loader";
-import Filter from "./Filter";
 import Counter from "./Counter";
-import { useState } from "react";
 
 type Product = {
     id: number
     title: string
     price: number
     category: string
+    stock: number
     images: string[]
 }
 
@@ -38,10 +36,7 @@ async function getProducts(category: string): Promise<Product[]> {
     return data.products
 }
 
-
 function ProductsList() {
-    const [count, setCount] = useState(0)
-
     const [searchParams] = useSearchParams()
     const currentCategory = searchParams.get('category') || 'all'
 
@@ -52,61 +47,45 @@ function ProductsList() {
     })
 
     return (
-        <section className="container">
-            <Filter />
+        <section>
             
             {isLoading && <Loader />}
             {isError && <div>Загрузка товаров...</div>}
 
-            <ul className="grid grid-cols-3 gap-2">
-                {products?.map((item) =>
-                    <Link to={`/product/${item.id}`} key={item.id}>
-                        <li className="bg-gray-800/80 border border-gray-700/80 rounded-xl flex flex-col justify-between !p-4 h-full transition-all duration-200 hover:border-gray-600 hover:shadow-lg hover:shadow-black/40">
-                            <div>
-                                <div className="relative flex items-center justify-center bg-white rounded-lg !p-4 h-56 overflow-hidden">
-                                    {item.images?.map((image, index) => (
-                                        <img
-                                            key={index}
-                                            src={image}
-                                            alt={item.title}
-                                            title={item.title}
-                                            className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
-                                        />
-                                    ))}
-                                    <span className="absolute bg-red-700 text-white text-xs font-medium !px-2.5 !py-1 rounded-md right-2.5 top-2.5 shadow-sm">
-                                        {item.category}
-                                    </span>
-                                </div>
-
-                                <h3 className="!mt-4 font-bold text-amber-50 text-sm uppercase line-clamp-2 min-h-[2.5rem]">
-                                    {item.title}
-                                </h3>
-                            </div>
-
-                            <div className="!mt-4 !pt-3 border-t border-gray-700/60 flex items-center justify-between gap-2">
-                                <div>
-                                    <span className="font-bold text-xl text-white">{item.price} </span>
-                                    <span className="text-xs text-gray-400 ml-1">₽</span>
-                                </div>
-
-                                {count === 0 ? (
-                                    <Button 
-                                        variant="primary" 
-                                        className="shrink-0"
-                                        disabled={isLoading}
-                                    >
-                                        В корзину
-                                    </Button>
-                                ) : (
-                                    <Counter 
-                                        count={count}
-                                        setCount={setCount}
+            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6">
+                {products?.map((product) => (
+                    <li key={product.id} className="group flex flex-col justify-between">
+                        <Link to={`/product/${product.id}`} className="block">
+                            <div className="relative aspect-square w-full bg-[#f4f4f4] rounded-2xl !p-3 flex items-center justify-center overflow-hidden">
+                                {product.images?.[0] && (
+                                    <img
+                                        src={product.images[0]}
+                                        alt={product.title}
+                                        title={product.title}
+                                        className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                                     />
                                 )}
+                                <span className="absolute left-2.5 bottom-2.5 bg-neutral-900 text-white text-[11px] font-semibold !px-2 !py-0.5 rounded-full">
+                                    {product.category}
+                                </span>
                             </div>
-                        </li>
-                    </Link>
-                )}
+
+                            <h3 className="!mt-2 text-[13px] leading-[1.3] font-normal text-neutral-900 line-clamp-2">
+                                {product.title}
+                            </h3>
+                            <span className="!mt-0.5 block text-[12px] text-neutral-400">
+                                {product.stock}
+                            </span>
+                        </Link>
+
+                        <div className="!mt-2.5">
+                            <Counter
+                                stock={product.stock}
+                                price={product.price}
+                            />
+                        </div>
+                    </li>
+                ))}
             </ul>
         </section>
     )
