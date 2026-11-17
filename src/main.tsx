@@ -27,7 +27,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<App />}>
-            <Route path='/products' element={<ProductsPage />} />
+            <Route path='/' element={<ProductsPage />} />
             <Route path='/product/:id' element={<PostDetails />} />
           </Route>
         </Routes>
