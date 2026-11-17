@@ -1,55 +1,29 @@
-import React, { useState } from "react"
 import { Button } from "./Button"
-// import { BASE_URL } from "../api/api"
-// import { useQuery } from "@tanstack/react-query"
-// import { useParams } from "react-router"
-
-// type ProductStock = {
-//     stock: number
-//     price: number
-//     discountPercentage: number
-// }
 
 type CounterProps = {
     price: number
     stock: number
-    onClick?: () => void
+    count: number
+    onChange: (newCount: number) => void
 }
 
-// async function getProductStockById(id: number): Promise<ProductStock> {
-//     const res = await fetch(`${BASE_URL}/products/${id}`)
-
-//     if(!res.ok) {
-//         throw new Error(`Error: ${res.status}`)
-//     }
-
-//     return res.json()
-// }
-
-export default function Counter({ price, stock, onClick }: CounterProps) {
-    const [count, setCount] = useState(0)
-    // const { id } = useParams()
-
-    // const { data: product, isLoading } = useQuery({
-    //     queryKey: ['product', id],
-    //     queryFn: () => getProductStockById(Number(id)),
-    //     enabled: Boolean(id)
-    // })
-
-    // const limit = Number(product?.stock ?? 0)
-
+export default function Counter({ price, stock, count, onChange }: CounterProps) {
     const handleDecrement = () => {
-        setCount((prev) => (prev > 0 ? prev - 1 : 0))
+        if (count > 0) {
+            onChange(count - 1)
+        }
     }
 
     const handleIncrement = () => {
-        setCount((prev) => (prev < stock ? prev + 1 : stock))
+        if (count < stock) {
+            onChange(count + 1)
+        }
     }
 
-    const finalPrice = (Number(price) * count).toFixed(0)
+    // const finalPrice = (Number(price) * count).toFixed(0)
 
     return (
-        <span className="flex items-center gap-3 bg-[#f4f4f4] max-w-max rounded-full" onClick={onClick}>
+        <span className="flex items-center gap-3 bg-[#f4f4f4] max-w-max rounded-full">
             {count > 0 ? (
                 <Button 
                     className="bg-transparent hover:bg-transparent text-[30px] leading-none font-normal"
@@ -61,7 +35,8 @@ export default function Counter({ price, stock, onClick }: CounterProps) {
             ) : (
                 <span></span>
             )}
-            <span>${count === 0 ? price.toFixed(0) : finalPrice}</span>
+            {/* <span>${count === 0 ? price.toFixed(0) : finalPrice}</span> */}
+            <span>${price.toFixed(0)}</span>
             <Button 
                 className="bg-transparent hover:bg-transparent !text-[#ff335f] text-[30px] leading-none font-normal"
                 onClick={handleIncrement}
