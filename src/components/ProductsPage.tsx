@@ -4,24 +4,18 @@ import { BASE_URL } from "../api/api";
 import Loader from "../ui/Loader";
 import Counter from "./Counter";
 import { useState } from "react";
-
-type Product = {
-    id: number
-    title: string
-    price: number
-    category: string
-    stock: number
-    images: string[]
-}
+import type { ProductPreview } from "../types/types";
+import { useOrder } from "../hooks/useOrder";
+import type { OrderItem } from "../types/types";
 
 interface ProductsResponse {
-    products: Product[]
+    products: ProductPreview[]
     total: number
     skip: number
     limit: number
 }
 
-async function getProducts(category: string): Promise<Product[]> {
+async function getProducts(category: string): Promise<ProductPreview[]> {
     const url = category === 'all'
         ? `${BASE_URL}/products`
         : `${BASE_URL}/products/category/${category}`
@@ -40,6 +34,8 @@ async function getProducts(category: string): Promise<Product[]> {
 function ProductsList() {
     const [count, setCount] = useState<Record<number, number>>({})
 
+    const {updateOrderItem} = useOrder()
+
     const [searchParams] = useSearchParams()
     const currentCategory = searchParams.get('category') || 'all'
 
@@ -49,12 +45,22 @@ function ProductsList() {
         retry: false,
     })
 
-    const handleUpdateCount = (productId: number, newCount: number) => {
+    const handleUpdateCount = (product: ProductPreview, newCount: number) => {
         setCount((prev) => ({
             ...prev,
-            [productId]: newCount
+            [product.id]: newCount
         }))
-    }
+
+        const newOrder: OrderItem = {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.images[0],
+            count: newCount,
+        }
+
+        updateOrderItem(newOrder)
+    } 
 
     return (
         <section>
@@ -104,7 +110,7 @@ function ProductsList() {
                                     stock={product.stock}
                                     price={product.price}
                                     count={currentCount}
-                                    onChange={(newCount) => handleUpdateCount(product.id, newCount)}
+                                    onChange={(newCount) => handleUpdateCount(product, newCount)}
                                 />
                             </div>
                         </li>

@@ -1,36 +1,9 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { BASE_URL } from "../api/api"
 import { useParams } from "react-router"
-import { Button } from "./Button"
 import Counter from "./Counter"
 import { useState } from "react"
-
-type Product = {
-    id: number
-    title: string
-    description: string
-    category: string
-    price: number
-    stock: number
-    discountPercentage: number
-    rating: number
-    tags: string[]
-    brand: string
-    sku: string
-    weight: number
-    dimensions: {
-        width: number
-        height: number
-        depth: number
-    }
-    warrantyInformation: string
-    shippingInformation: string
-    availabilityStatus: string
-    reviews: string[]
-    returnPolicy: string
-    images: string[]
-}
-
+import type { Product, ProductPreview } from "../types/types"
 
 async function getProductById(id: number): Promise<Product> {
     const res = await fetch(`${BASE_URL}/products/${id}`)
@@ -52,9 +25,19 @@ export default function ProductDetails() {
         queryKey: ['product', id],
         queryFn: () => getProductById(Number(id)),
         placeholderData: () => {
-            const product = queryClient.getQueryData<Product[]>(['product'])
-            
-            return product?.find((post: Product) => post.id === Number(id)) 
+            const cachedLists = queryClient.getQueriesData<ProductPreview[]>({
+                queryKey: ['products']
+            })
+
+            for (const [, productsList] of cachedLists) {
+                const found = productsList?.find((item) => item.id === Number(id))
+
+                if(found) {
+                    return found as Product
+                }
+            }
+
+            return undefined
         }
     })
 
@@ -65,8 +48,8 @@ export default function ProductDetails() {
             <div className="flex justify-between gap-2 w-full">
                 <div className="max-w-75 relative">
                     {count > 0 && (
-                        <div className="w-full h-full flex justify-center items-center absolute bg-blue-700/20">
-                            <span className="text-[48px]">
+                        <div className="w-full h-full flex justify-center items-center absolute bg-gray-500/50">
+                            <span className="animate-slide-up text-white text-[40px]">
                                 {count}
                             </span>
                         </div>
@@ -101,6 +84,8 @@ export default function ProductDetails() {
                         <Counter 
                             price={Number(product?.price)}
                             stock={Number(product?.stock)}
+                            count={count}
+                            onChange={setCount}
                         />
                     </div>
                 </div>
