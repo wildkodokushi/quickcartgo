@@ -1,11 +1,11 @@
 import { create } from "zustand";
-import type { Order, OrderComposition, ProductPreview } from "../types/types";
+import type { CartProduct, Order, OrderComposition } from "../types/types";
 import { persist } from "zustand/middleware";
 
 interface OrderState {
     composition: OrderComposition
     orders: Order[]
-    updateItem: (product: ProductPreview, count: number) => void
+    updateItem: (product: CartProduct, count: number) => void
     removeItem: (product: number) => void
     clearComposition: () => void
     createOrder: () => void
@@ -32,7 +32,8 @@ export const useOrderStore = create<OrderState>() (
                                 id: product.id,
                                 title: product.title,
                                 price: product.price,
-                                image: product.images?.[0] || '',
+                                stock: product.stock,
+                                image: product.images?.[0] || product.image || '',
                                 count
                             }
                         }
