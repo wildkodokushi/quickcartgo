@@ -3,10 +3,8 @@ import { Link, useSearchParams } from "react-router";
 import { BASE_URL } from "../api/api";
 import Loader from "../ui/Loader";
 import Counter from "./Counter";
-import { useState } from "react";
 import type { ProductPreview } from "../types/types";
-import { useOrder } from "../hooks/useOrder";
-import type { OrderItem } from "../types/types";
+import { useOrderStore } from "../store/useOrderStore";
 
 interface ProductsResponse {
     products: ProductPreview[]
@@ -32,9 +30,8 @@ async function getProducts(category: string): Promise<ProductPreview[]> {
 }
 
 function ProductsList() {
-    const [count, setCount] = useState<Record<number, number>>({})
-
-    const {updateOrderItem} = useOrder()
+    const composition = useOrderStore((state) => state.composition)
+    const updateItem = useOrderStore((state) => state.updateItem)
 
     const [searchParams] = useSearchParams()
     const currentCategory = searchParams.get('category') || 'all'
@@ -45,23 +42,6 @@ function ProductsList() {
         retry: false,
     })
 
-    const handleUpdateCount = (product: ProductPreview, newCount: number) => {
-        setCount((prev) => ({
-            ...prev,
-            [product.id]: newCount
-        }))
-
-        const newOrder: OrderItem = {
-            id: product.id,
-            title: product.title,
-            price: product.price,
-            image: product.images[0],
-            count: newCount,
-        }
-
-        updateOrderItem(newOrder)
-    } 
-
     return (
         <section>
             
@@ -70,7 +50,7 @@ function ProductsList() {
 
             <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6">
                 {products?.map((product) => {
-                    const currentCount = count[product.id] || 0
+                    const currentCount = composition[product.id]?.count || 0
 
                     return (
                         <li key={product.id} className="group flex flex-col justify-between">
@@ -110,7 +90,7 @@ function ProductsList() {
                                     stock={product.stock}
                                     price={product.price}
                                     count={currentCount}
-                                    onChange={(newCount) => handleUpdateCount(product, newCount)}
+                                    onChange={(newCount) => updateItem(product, newCount)}
                                 />
                             </div>
                         </li>

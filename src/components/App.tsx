@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 // import Header from "../layout/Header";
-import Order from "./Order";
+import OrderComposition from "./OrderComposition/OrderComposition";
 import Filter from "./Filter";
 
 export default function App() {
@@ -14,7 +14,7 @@ export default function App() {
                         <Outlet />
                     </div>
                 </main>
-                <Order />
+                <OrderComposition />
             </div>
         </div>
     )

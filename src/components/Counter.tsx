@@ -20,8 +20,6 @@ export default function Counter({ price, stock, count, onChange }: CounterProps)
         }
     }
 
-    // const finalPrice = (Number(price) * count).toFixed(0)
-
     return (
         <span className="flex items-center gap-3 bg-[#f4f4f4] max-w-max rounded-full">
             {count > 0 ? (
@@ -35,7 +33,6 @@ export default function Counter({ price, stock, count, onChange }: CounterProps)
             ) : (
                 <span></span>
             )}
-            {/* <span>${count === 0 ? price.toFixed(0) : finalPrice}</span> */}
             <span>${price.toFixed(0)}</span>
             <Button 
                 className="bg-transparent hover:bg-transparent !text-[#ff335f] text-[30px] leading-none font-normal"
