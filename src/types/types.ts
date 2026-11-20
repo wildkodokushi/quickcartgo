@@ -30,9 +30,18 @@ export type ProductPreview = Pick<
 >
 
 export type OrderItem = {
-    id: number;
-    title: string;
-    price: number;
+    id: number
+    title: string
+    price: number
     image: string
-    count: number;
+    count: number
+}
+
+export type OrderComposition = Record<number, OrderItem>
+
+export type Order = {
+    id: string
+    createdAt: string
+    items: OrderItem[]
+    totalPrice: number
 }
