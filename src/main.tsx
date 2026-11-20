@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -27,7 +27,8 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<App />}>
-            <Route path='/' element={<ProductsPage />} />
+            <Route index element={<Navigate to="/products" replace />} />
+            <Route path='/products' element={<ProductsPage />} />
             <Route path='/product/:id' element={<PostDetails />} />
           </Route>
         </Routes>
