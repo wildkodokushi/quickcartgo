@@ -29,12 +29,22 @@ export type ProductPreview = Pick<
     'id' | 'title' | 'price' | 'category' | 'stock' | 'images'
 >
 
+export type CartProduct = {
+    id: number;
+    title: string;
+    price: number;
+    stock: number;
+    images?: string[];
+    image?: string;
+};
+
 export type OrderItem = {
     id: number
     title: string
     price: number
     image: string
     count: number
+    stock: number
 }
 
 export type OrderComposition = Record<number, OrderItem>
