@@ -8,9 +8,9 @@ import { useOrderStore } from "../store/useOrderStore";
 
 interface ProductsResponse {
     products: ProductPreview[]
-    total: number
-    skip: number
-    limit: number
+    // total: number
+    // skip: number
+    // limit: number
 }
 
 async function getProducts(category: string): Promise<ProductPreview[]> {
@@ -31,7 +31,6 @@ async function getProducts(category: string): Promise<ProductPreview[]> {
 
 function ProductsList() {
     const composition = useOrderStore((state) => state.composition)
-    const updateItem = useOrderStore((state) => state.updateItem)
 
     const [searchParams] = useSearchParams()
     const currentCategory = searchParams.get('category') || 'all'
@@ -86,12 +85,7 @@ function ProductsList() {
                             </Link>
 
                             <div className="!mt-2.5">
-                                <Counter
-                                    stock={product.stock}
-                                    price={product.price}
-                                    count={currentCount}
-                                    onChange={(newCount) => updateItem(product, newCount)}
-                                />
+                                <Counter product={product} />
                             </div>
                         </li>
                     )

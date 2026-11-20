@@ -1,22 +1,25 @@
+import { useOrderStore } from "../store/useOrderStore"
+import type { CartProduct } from "../types/types"
 import { Button } from "./Button"
 
 type CounterProps = {
-    price: number
-    stock: number
-    count: number
-    onChange: (newCount: number) => void
+    product: CartProduct,
+    showCount?: boolean
 }
 
-export default function Counter({ price, stock, count, onChange }: CounterProps) {
+export default function Counter({ product, showCount=false }: CounterProps) {
+    const count = useOrderStore((state) => state.composition[product.id]?.count || 0)
+    const updateItem = useOrderStore((state) => state.updateItem)
+
     const handleDecrement = () => {
         if (count > 0) {
-            onChange(count - 1)
+            updateItem(product, count - 1)
         }
     }
 
     const handleIncrement = () => {
-        if (count < stock) {
-            onChange(count + 1)
+        if (count < product.stock) {
+            updateItem(product, count + 1)
         }
     }
 
@@ -33,11 +36,11 @@ export default function Counter({ price, stock, count, onChange }: CounterProps)
             ) : (
                 <span></span>
             )}
-            <span>${price.toFixed(0)}</span>
+            <span>{showCount ? count : `$${product.price.toFixed(0)}`}</span>
             <Button 
                 className="bg-transparent hover:bg-transparent !text-[#ff335f] text-[30px] leading-none font-normal"
                 onClick={handleIncrement}
-                disabled={count >= stock}
+                disabled={count >= product.stock}
             >
                 +
             </Button>

@@ -2,8 +2,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { BASE_URL } from "../api/api"
 import { useParams } from "react-router"
 import Counter from "./Counter"
-import { useState } from "react"
 import type { Product, ProductPreview } from "../types/types"
+import { useOrderStore } from "../store/useOrderStore"
 
 async function getProductById(id: number): Promise<Product> {
     const res = await fetch(`${BASE_URL}/products/${id}`)
@@ -16,10 +16,11 @@ async function getProductById(id: number): Promise<Product> {
 }
 
 export default function ProductDetails() {
-    const [count, setCount] = useState(0)
-
     const { id } = useParams()
+    const productId = Number(id)
     const queryClient = useQueryClient()
+    
+    const count = useOrderStore((state) => state.composition[productId]?.count)
 
     const { data: product } = useQuery({
         queryKey: ['product', id],
@@ -40,8 +41,6 @@ export default function ProductDetails() {
             return undefined
         }
     })
-
-    // const discountedPrice = (Number(product?.price) * (1 - Number(product?.discountPercentage) / 100)).toFixed(2)
 
     return (
         <div className="container h-[75vh] flex items-center">
@@ -76,17 +75,10 @@ export default function ProductDetails() {
                     </div>
                     <div className="flex justify-between !mt-auto">
                         <span>
-                            {/* <span className="line-through opacity-50">
-                                {discountedPrice} 
-                            </span> */}
                             <span> {product?.price} $</span>
                         </span>
-                        <Counter 
-                            price={Number(product?.price)}
-                            stock={Number(product?.stock)}
-                            count={count}
-                            onChange={setCount}
-                        />
+
+                        {product && <Counter product={product} />}
                     </div>
                 </div>
             </div>

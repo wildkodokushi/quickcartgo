@@ -1,6 +1,6 @@
 import { useOrderStore } from "../../store/useOrderStore"
 import { Button } from "../Button"
-// import Counter from "./Counter"
+import Counter from "../Counter"
 import styles from './OrderComposition.module.scss'
 
 export default function OrderComposition() {
@@ -15,7 +15,7 @@ export default function OrderComposition() {
 
     return (
         <aside className="sticky top-10 h-[calc(100dvh-5rem)] w-104 min-h-0 rounded-2xl flex-shrink-0 bg-white !p-6 hidden xl:flex flex-col">
-            {items.length > 1 && (
+            {items.length > 0 && (
                 <Button
                     variant='danger'
                     className="w-full text-white"
@@ -38,8 +38,8 @@ export default function OrderComposition() {
                                 {item.title}
                             </p>
                             <div className="flex justify-between">
-                                {/* <Counter /> */}
-                                <span>{item.count}</span>
+                                <Counter product={item} showCount />
+                                {/* <span>{item.count}</span> */}
                                 <h3>{`$${(item.price).toFixed(0)}`}</h3>
                             </div>
                         </div>
@@ -58,14 +58,16 @@ export default function OrderComposition() {
                 )}
             </ul>
             <div className="!mt-auto flex flex-col items-center gap-3">
-                <div className="flex flex-col gap-1 items-center">
-                    Итого
-                    <h3>{`$${totalPrice}`}</h3>
-                </div>
+                {items.length > 0 && (
+                    <div className="flex flex-col gap-1 items-center">
+                        Итого
+                        <h3>{`$${totalPrice}`}</h3>
+                    </div>
+                )}
                 <Button
                     variant='secondary'
                     className="w-full text-white"
-                    onClick={() => createOrder}
+                    onClick={createOrder}
                 >
                     Continue
                 </Button>
