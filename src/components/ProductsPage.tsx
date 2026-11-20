@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
-import { BASE_URL } from "../api/api";
+import { BASE_URL, searchProducts } from "../api/api";
 import Loader from "../ui/Loader";
 import Counter from "./Counter";
 import type { ProductPreview } from "../types/types";
@@ -8,14 +8,14 @@ import { useOrderStore } from "../store/useOrderStore";
 
 interface ProductsResponse {
     products: ProductPreview[]
-    // total: number
-    // skip: number
-    // limit: number
+    total: number
+    skip: number
+    limit: number
 }
 
 async function getProducts(category: string): Promise<ProductPreview[]> {
     const url = category === 'all'
-        ? `${BASE_URL}/products`
+        ? `${BASE_URL}/products?limit=0`
         : `${BASE_URL}/products/category/${category}`
 
     const res = await fetch(url)
@@ -34,10 +34,16 @@ function ProductsList() {
 
     const [searchParams] = useSearchParams()
     const currentCategory = searchParams.get('category') || 'all'
+    const currentSearch = searchParams.get('q') || ''
 
     const { data: products, isLoading, isError } = useQuery({
-        queryKey: ['products', currentCategory],
-        queryFn: () => getProducts(currentCategory),
+        queryKey: currentSearch
+            ? ['products', 'search', currentCategory]
+            : ['products', currentCategory],
+        queryFn: () => 
+            currentSearch
+                ? searchProducts(currentSearch)
+                : getProducts(currentCategory),
         retry: false,
     })
 

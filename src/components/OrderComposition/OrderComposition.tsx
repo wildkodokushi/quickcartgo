@@ -14,7 +14,7 @@ export default function OrderComposition() {
     const totalPrice = (items.reduce((sum, item) => sum + item.price * item.count, 0)).toFixed(0)
 
     return (
-        <aside className="sticky top-10 h-[calc(100dvh-5rem)] w-104 min-h-0 rounded-2xl flex-shrink-0 bg-white !p-6 hidden xl:flex flex-col">
+        <aside className="sticky top-10 h-[calc(100dvh-6rem)] w-104 min-h-0 rounded-2xl flex-shrink-0 bg-white !p-6 hidden xl:flex flex-col">
             {items.length > 0 && (
                 <Button
                     variant='danger'
@@ -37,9 +37,8 @@ export default function OrderComposition() {
                             <p>
                                 {item.title}
                             </p>
-                            <div className="flex justify-between">
+                            <div className="flex justify-between items-center">
                                 <Counter product={item} showCount />
-                                {/* <span>{item.count}</span> */}
                                 <h3>{`$${(item.price).toFixed(0)}`}</h3>
                             </div>
                         </div>

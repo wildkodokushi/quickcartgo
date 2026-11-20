@@ -16,7 +16,7 @@ export const Button: React.FC<ButtonProps> = ({
             className={`
                 cursor-pointer !p-2 text-xl rounded-full
                 ${variant === 'primary' ? 'bg-black hover:bg-blue-700' : ''}
-                ${variant === 'secondary' ? 'bg-pink-800 hover:bg-pink-700' : ''}  
+                ${variant === 'secondary' ? 'bg-[#ff335f] hover:bg-[#df2b52]' : ''}  
                 ${variant === 'danger' ? 'bg-red-500 hover:bg-red-700' : ''} 
                 ${disabled ? 'opacity-50 !cursor-not-allowed' : ''}
                 ${className}
