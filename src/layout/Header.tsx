@@ -1,21 +1,22 @@
 import Search from "../components/Search"
+import { Button } from "../components/Button"
 import Logo from "../components/Logo"
 
 export default function Header() {
 
     return (
         <header className="sticky top-0 z-40 bg-white rounded-b-2xl">
-            <div className="app-grid app-grid--header items-center px-4 py-2.5">
+            <div className="app-grid items-center px-4 py-2.5">
                 <Logo />
                 <Search />
                 <div className="hidden xl:flex items-center justify-end gap-2">
-                    <button
-                        type="button"
-                        className="cursor-pointer rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+                    <Button
+                        variant="secondary"
+                        className="px-5 h-14 text-sm font-semibold w-full text-white"
                     >
                         Войти
-                    </button>
-                    <button
+                    </Button>
+                    {/* <button
                         type="button"
                         aria-label="Корзина"
                         className="grid size-10 cursor-pointer place-items-center rounded-full bg-surface transition-colors hover:bg-neutral-200"
@@ -24,7 +25,7 @@ export default function Header() {
                             <path d="M6 7h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/>
                             <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
                         </svg>
-                    </button>
+                    </button> */}
                 </div>
             </div>
         </header>
