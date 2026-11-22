@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --color-accent: #ff335f;
+    --color-accent-dark: #df2b52;
+    --color-surface: #f4f4f4;
+    --color-ink: #21201f;
+
+    --layout-max: 1440px;
+    --layout-side-l: 264px;
+    --layout-side-r: 336px;
+    --layout-gap: 16px;
+
+    --animate-slide-up: slide-up 0.5s ease-out forwards;
+
+    @keyframes slide-up {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@layer base {
+    body {
+        min-height: 100dvh;
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.4;
+    }
+}
+
+@layer components {
+    .app-grid {
+        display: grid;
+        gap: var(--layout-gap);
+        width: 100%;
+        max-width: var(--layout-max);
+        margin-inline: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 48rem) {
+        .app-grid {
+            grid-template-columns: var(--layout-side-l) minmax(0, 1fr);
+        }
+    }
+
+    @media (min-width: 80rem) {
+        .app-grid {
+            grid-template-columns: var(--layout-side-l) minmax(0, 1fr) var(--layout-side-r);
+        }
+    }
+
+    .app-grid--header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .panel {
+        position: sticky;
+        top: 5rem;
+        height: calc(100dvh - 6rem);
+        min-height: 0;
+        border-radius: 1rem;
+        background-color: #fff;
+    }
+}
