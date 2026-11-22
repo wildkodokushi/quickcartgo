@@ -50,7 +50,7 @@ function ProductsList() {
 
     return (
         <section>
-            
+
             {isLoading && <Loader />}
             {isError && <div>Загрузка товаров...</div>}
 
@@ -58,44 +58,44 @@ function ProductsList() {
                 <NotFound text='Ничего такого не нашлось' />
             )}
 
-            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                 {products?.map((product) => {
                     const currentCount = composition[product.id]?.count || 0
 
                     return (
                         <li key={product.id} className="group flex flex-col justify-between">
                             <Link to={`/product/${product.id}`} className="block">
-                                <div className="relative aspect-square w-full bg-[#f4f4f4] rounded-2xl !p-3 flex items-center justify-center overflow-hidden">
+                                <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-3">
                                     {product.images?.[0] && (
                                         <img
                                             src={product.images[0]}
                                             alt={product.title}
                                             title={product.title}
-                                            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                                            className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                                         />
                                     )}
                                     {currentCount > 0 ? (
-                                        <span className="absolute w-full h-full bg-gray-500/50 flex items-center justify-center rounded-none">
-                                            <span className="animate-slide-up text-white text-[40px]">
+                                        <span className="absolute flex h-full w-full items-center justify-center rounded-none bg-gray-500/50">
+                                            <span className="animate-slide-up text-[40px] text-white">
                                                 {currentCount}
                                             </span>
                                         </span>
                                     ) : (
-                                        <span className="absolute left-2.5 bottom-2.5 bg-neutral-900 text-white text-[11px] font-semibold !px-2 !py-0.5 rounded-full">
+                                        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-neutral-900 px-2 py-0.5 text-[11px] font-semibold text-white">
                                             {product.category}
                                         </span>
                                     )}
                                 </div>
 
-                                <h3 className="!mt-2 text-[13px] leading-[1.3] font-normal text-neutral-900 line-clamp-2">
+                                <h3 className="mt-2 line-clamp-2 text-[13px] font-normal leading-[1.3] text-neutral-900">
                                     {product.title}
                                 </h3>
-                                <span className="!mt-0.5 block text-[12px] text-neutral-400">
+                                <span className="mt-0.5 block text-[12px] text-neutral-400">
                                     {product.stock}
                                 </span>
                             </Link>
 
-                            <div className="!mt-2.5">
+                            <div className="mt-2.5">
                                 <Counter product={product} />
                             </div>
                         </li>

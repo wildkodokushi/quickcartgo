@@ -14,11 +14,11 @@ export const Button: React.FC<ButtonProps> = ({
     return (
         <button 
             className={`
-                cursor-pointer !p-2 text-xl rounded-full
+                cursor-pointer rounded-full p-2 text-xl transition-colors
                 ${variant === 'primary' ? 'bg-black hover:bg-blue-700' : ''}
-                ${variant === 'secondary' ? 'bg-[#ff335f] hover:bg-[#df2b52]' : ''}  
+                ${variant === 'secondary' ? 'bg-accent hover:bg-accent-dark' : ''}  
                 ${variant === 'danger' ? 'bg-red-500 hover:bg-red-700' : ''} 
-                ${disabled ? 'opacity-50 !cursor-not-allowed' : ''}
+                ${disabled ? 'cursor-not-allowed opacity-50' : ''}
                 ${className}
             `}
             onClick={onClick}

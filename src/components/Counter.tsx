@@ -24,10 +24,10 @@ export default function Counter({ product, showCount=false }: CounterProps) {
     }
 
     return (
-        <span className="flex items-center gap-3 bg-[#f4f4f4] max-w-max rounded-full">
+        <span className="flex max-w-max items-center gap-3 rounded-full bg-surface">
             {count > 0 ? (
                 <Button 
-                    className="bg-transparent hover:bg-transparent text-[30px] leading-none font-normal"
+                    className="bg-transparent text-[30px] leading-none font-normal hover:bg-transparent"
                     onClick={handleDecrement}
                     disabled={count <= 0}
                 >
@@ -38,7 +38,7 @@ export default function Counter({ product, showCount=false }: CounterProps) {
             )}
             <span>{showCount ? count : `$${product.price.toFixed(0)}`}</span>
             <Button 
-                className="bg-transparent hover:bg-transparent !text-[#ff335f] text-[30px] leading-none font-normal"
+                className="bg-transparent text-[30px] leading-none font-normal text-accent hover:bg-transparent"
                 onClick={handleIncrement}
                 disabled={count >= product.stock}
             >

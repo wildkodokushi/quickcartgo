@@ -14,7 +14,7 @@ export default function Search() {
 
     const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '')
     const [isOpen, setIsOpen] = useState(false)
-    
+
     const searchRef = useRef<HTMLFormElement>(null) 
 
     const debounceQuery = useDebounce(searchQuery.trim(), 400)
@@ -72,21 +72,24 @@ export default function Search() {
             {isOpen && (
                 <div
                     onClick={() => setIsOpen(false)}
-                    className='fixed inset-0 bg-black/50 z-40'
+                    className='fixed inset-0 z-40 bg-black/50'
                 />
             )}
             <form 
                 ref={searchRef}
                 onSubmit={(e) => e.preventDefault()}
                 className={`
-                    ${showDropdown ? '!rounded-[30px] !rounded-b-none' : 'rounded-full'}
-                    ${isOpen ? 'bg-[#fff]' : 'bg-[#f4f4f4]'}
-                    container h-14 flex flex-col items-center relative z-50`
-                }
+                    relative z-50 flex h-14 flex-col rounded-[30px]
+                    ${showDropdown ? 'rounded-b-none bg-white' : 'bg-surface'}
+                `}
             >
-                <fieldset className="w-full h-full !px-3">
+                <fieldset className="flex h-full w-full items-center gap-2 px-4">
+                    <svg className="size-5 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5"/>
+                    </svg>
                     <input 
-                        className="outline-none w-full h-full text-black"
+                        className="h-full w-full bg-transparent text-ink outline-none"
                         type="search"
                         placeholder="Искать"
                         value={searchQuery}
@@ -99,22 +102,16 @@ export default function Search() {
                 </fieldset>
 
                 {showDropdown && (
-                    <div className={`
-                        ${products?.length === 0 ? '' : 'absolute bottom-[-50px] bg-white w-full h-full text-black'}
-                    `}>
+                    <div className="absolute inset-x-0 top-full rounded-b-[30px] bg-white p-3 shadow-lg">
                         {isFetching && <span>Поиск товара...</span>}
-                        {/* {!isFetching && products?.length === 0 && <span>По запросу "{debounceQuery}" ничего не найдено</span>} */}
-                        {!isFetching && products && products?.length > 0 && (
-                            <ul className="flex gap-2 flex-wrap bg-white !p-3 rounded-b-[30px]">
+                        {!isFetching && products && products.length > 0 && (
+                            <ul className="flex flex-wrap gap-2 py-1">
                                 {products.map((product) => 
-                                    <li 
-                                        key={product.id} 
-                                        className="!my-2"
-                                    >
+                                    <li key={product.id}>
                                         <Link 
                                             to={`product/${product.id}`}
                                             onClick={handleSelectProduct}
-                                            className="bg-[#f4f4f4] !p-2 rounded-full"
+                                            className="block rounded-full bg-surface px-3 py-1.5 text-sm transition-colors hover:bg-neutral-200"
                                         >
                                             {product.title} 
                                         </Link>

@@ -39,7 +39,7 @@ export default function Filter() {
     }
 
     return (
-        <aside className="sticky top-10 w-64 h-[calc(100dvh-6rem)] min-h-0 rounded-2xl flex-shrink-0 bg-white overflow-y-auto !p-4 hidden md:block">
+        <aside className="panel hidden overflow-y-auto p-4 md:block">
             <select 
                 name="categories" 
                 id="categories"

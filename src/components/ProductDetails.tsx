@@ -19,7 +19,7 @@ export default function ProductDetails() {
     const { id } = useParams()
     const productId = Number(id)
     const queryClient = useQueryClient()
-    
+
     const count = useOrderStore((state) => state.composition[productId]?.count)
 
     const { data: product } = useQuery({
@@ -43,12 +43,12 @@ export default function ProductDetails() {
     })
 
     return (
-        <div className="container h-[75vh] flex items-center">
-            <div className="flex justify-between gap-2 w-full">
-                <div className="max-w-75 relative">
+        <div className="container flex h-[75vh] items-center">
+            <div className="flex w-full justify-between gap-2">
+                <div className="relative max-w-75">
                     {count > 0 && (
-                        <div className="w-full h-full flex justify-center items-center absolute bg-gray-500/50">
-                            <span className="animate-slide-up text-white text-[40px]">
+                        <div className="absolute flex h-full w-full items-center justify-center bg-gray-500/50">
+                            <span className="animate-slide-up text-[40px] text-white">
                                 {count}
                             </span>
                         </div>
@@ -64,7 +64,7 @@ export default function ProductDetails() {
                         ))}
                     </ul>
                 </div>
-                <div className="flex flex-col gap-5 !py-10 max-w-200">
+                <div className="flex max-w-200 flex-col gap-5 py-10">
                     <h1 className="text-xl">{product?.title}</h1>
                     <div>
                         <h3>Описание:</h3>
@@ -73,7 +73,7 @@ export default function ProductDetails() {
                     <div>
                         <h3>Категория: <span className="text-blue-700">{product?.category}</span></h3>
                     </div>
-                    <div className="flex justify-between !mt-auto">
+                    <div className="mt-auto flex justify-between">
                         <span>
                             <span> {product?.price} $</span>
                         </span>
