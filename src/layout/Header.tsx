@@ -8,7 +8,7 @@ import Search from "../components/Search"
 export default function Header() {
 
     return (
-        <header className='w-full inline-flex items-center sticky bg-white rounded-b-2xl !p-2.5'>
+        <header className='w-full inline-flex items-center sticky bg-white rounded-b-2xl !p-2.5 sticky top-0 z-40'>
             <div className="w-full">
                 <div>
                     <Search />
