@@ -14,7 +14,7 @@ export default function OrderComposition() {
     const totalPrice = (items.reduce((sum, item) => sum + item.price * item.count, 0)).toFixed(0)
 
     return (
-        <aside className="sticky top-10 h-[calc(100dvh-6rem)] w-104 min-h-0 rounded-2xl flex-shrink-0 bg-white !p-6 hidden xl:flex flex-col">
+        <aside className="sticky top-10 h-[calc(100dvh-6rem)] w-100 min-h-0 rounded-2xl flex-shrink-0 bg-white !p-6 hidden xl:flex flex-col">
             {items.length > 0 && (
                 <Button
                     variant='danger'
@@ -67,8 +67,13 @@ export default function OrderComposition() {
                     variant='secondary'
                     className="w-full text-white"
                     onClick={createOrder}
+                    disabled={items.length === 0 ? true : false}
                 >
-                    Continue
+                    {items.length === 0 ? (
+                        <span>Доставка 30 минут</span>
+                    ) : (
+                        <span>Continue</span>
+                    )}
                 </Button>
             </div>
         </aside>

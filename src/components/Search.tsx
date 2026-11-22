@@ -53,11 +53,11 @@ export default function Search() {
             if(searchRef.current && !searchRef.current.contains(e.target as Node)) {
                 setIsOpen(false)
             }
-
-            document.addEventListener('mousedown', handleClickOutside)
-
-            return () => document.removeEventListener('mousedown', handleClickOutside)
         }
+
+        document.addEventListener('mousedown', handleClickOutside)
+
+        return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [])
 
     const handleSelectProduct = () => {
@@ -65,50 +65,66 @@ export default function Search() {
         setSearchQuery('')
     }
 
-    const showDropdown = isOpen && debounceQuery.length > 0
+    const showDropdown = isOpen && debounceQuery.length > 0 && (isFetching || (products && products.length > 0))
 
     return (
-        <form 
-            ref={searchRef}
-            onSubmit={(e) => e.preventDefault()}
-            className="container bg-[#f4f4f4] h-14 flex items-center rounded-full"
-        >
-            <fieldset className="w-full h-full !px-3">
-                <input 
-                    className="outline-none w-full h-full"
-                    type="search"
-                    placeholder="Искать"
-                    value={searchQuery}
-                    onFocus={() => setIsOpen(true)}
-                    onChange={(e) => {
-                        setSearchQuery(e.target.value)
-                        setIsOpen(true)
-                    }}
+        <>
+            {isOpen && (
+                <div
+                    onClick={() => setIsOpen(false)}
+                    className='fixed inset-0 bg-black/50 z-40'
                 />
-            </fieldset>
+            )}
+            <form 
+                ref={searchRef}
+                onSubmit={(e) => e.preventDefault()}
+                className={`
+                    ${showDropdown ? '!rounded-[30px] !rounded-b-none' : 'rounded-full'}
+                    ${isOpen ? 'bg-[#fff]' : 'bg-[#f4f4f4]'}
+                    container h-14 flex flex-col items-center relative z-50`
+                }
+            >
+                <fieldset className="w-full h-full !px-3">
+                    <input 
+                        className="outline-none w-full h-full text-black"
+                        type="search"
+                        placeholder="Искать"
+                        value={searchQuery}
+                        onFocus={() => setIsOpen(true)}
+                        onChange={(e) => {
+                            setSearchQuery(e.target.value)
+                            setIsOpen(true)
+                        }}
+                    />
+                </fieldset>
 
-            {showDropdown && (
-                <div>
-                    {isFetching && <span>Поиск товара...</span>}
-                    {!isFetching && products?.length === 0 && <span>По запросу "{debounceQuery}" ничего не найдено</span>}
-                    {!isFetching && products && products?.length > 0 && (
-                        <ul>
-                            {products.map((product) => 
-                                <li 
-                                    className=""
-                                    key={product.id}>
+                {showDropdown && (
+                    <div className={`
+                        ${products?.length === 0 ? '' : 'absolute bottom-[-50px] bg-white w-full h-full text-black'}
+                    `}>
+                        {isFetching && <span>Поиск товара...</span>}
+                        {/* {!isFetching && products?.length === 0 && <span>По запросу "{debounceQuery}" ничего не найдено</span>} */}
+                        {!isFetching && products && products?.length > 0 && (
+                            <ul className="flex gap-2 flex-wrap bg-white !p-3 rounded-b-[30px]">
+                                {products.map((product) => 
+                                    <li 
+                                        key={product.id} 
+                                        className="!my-2"
+                                    >
                                         <Link 
                                             to={`product/${product.id}`}
                                             onClick={handleSelectProduct}
+                                            className="bg-[#f4f4f4] !p-2 rounded-full"
                                         >
                                             {product.title} 
                                         </Link>
-                                </li>
-                            )}
-                        </ul>
-                    )}
-                </div>
-            )}
-        </form>
+                                    </li>
+                                )}
+                            </ul>
+                        )}
+                    </div>
+                )}
+            </form>
+        </>
     )
 }

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { BASE_URL, searchProducts } from "../api/api";
 import Loader from "../ui/Loader";
 import Counter from "./Counter";
+import NotFound from "./NotFound";
 import type { ProductPreview } from "../types/types";
 import { useOrderStore } from "../store/useOrderStore";
 
@@ -38,7 +39,7 @@ function ProductsList() {
 
     const { data: products, isLoading, isError } = useQuery({
         queryKey: currentSearch
-            ? ['products', 'search', currentCategory]
+            ? ['products', 'search', currentSearch]
             : ['products', currentCategory],
         queryFn: () => 
             currentSearch
@@ -52,6 +53,10 @@ function ProductsList() {
             
             {isLoading && <Loader />}
             {isError && <div>Загрузка товаров...</div>}
+
+            {!isLoading && !isError && products?.length === 0 && (
+                <NotFound text='Ничего такого не нашлось' />
+            )}
 
             <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6">
                 {products?.map((product) => {
