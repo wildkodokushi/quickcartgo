@@ -7,6 +7,8 @@ type CounterProps = {
     showCount?: boolean
 }
 
+const buttonStyles = 'bg-transparent text-[30px] leading-none font-normal hover:bg-transparent !px-1 !py-0'
+
 export default function Counter({ product, showCount=false }: CounterProps) {
     const count = useOrderStore((state) => state.composition[product.id]?.count || 0)
     const updateItem = useOrderStore((state) => state.updateItem)
@@ -24,10 +26,10 @@ export default function Counter({ product, showCount=false }: CounterProps) {
     }
 
     return (
-        <span className="flex max-w-max items-center gap-3 rounded-full bg-surface">
+        <div className="flex max-w-max items-center rounded-full bg-surface px-1">
             {count > 0 ? (
                 <Button 
-                    className="bg-transparent text-[30px] leading-none font-normal hover:bg-transparent"
+                    className={`${buttonStyles}`}
                     onClick={handleDecrement}
                     disabled={count <= 0}
                 >
@@ -36,14 +38,16 @@ export default function Counter({ product, showCount=false }: CounterProps) {
             ) : (
                 <span></span>
             )}
-            <span>{showCount ? count : `$${product.price.toFixed(0)}`}</span>
+            <span>
+                {showCount ? count : `$${product.price.toFixed(0)}`}
+            </span>
             <Button 
-                className="bg-transparent text-[30px] leading-none font-normal text-accent hover:bg-transparent"
+                className={`${buttonStyles} text-accent`}
                 onClick={handleIncrement}
                 disabled={count >= product.stock}
             >
                 +
             </Button>
-        </span>
+        </div>
     )
 }

@@ -27,20 +27,31 @@ export default function Filter() {
         queryFn: getAllCategories
     })
 
-    const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = e.target.value
+    const handleCategoryChange = (slug: string) => {
+        // const value = e.target.value
 
-        if(value === 'all') {
+        if(slug === 'all') {
             searchParams.delete('category')
             setSearchParams(searchParams)
         } else {
-            setSearchParams({ category: value })
+            setSearchParams({ category: slug })
         }
     }
 
     return (
-        <aside className="panel hidden overflow-y-auto p-4 md:block">
-            <select 
+        <aside className="panel hidden overflow-y-auto scrollbar-none p-4 md:block">
+            <ul className="flex flex-col gap-1">
+                {categories?.map((category) => 
+                    <li 
+                        className="max-w-fit cursor-pointer bg-surface p-2 rounded-full"
+                        key={category.slug} 
+                        onClick={() => handleCategoryChange(category.slug)}
+                    >
+                        {category.name}
+                    </li>
+                )}
+            </ul>
+            {/* <select 
                 name="categories" 
                 id="categories"
                 value={currentCategory}
@@ -55,7 +66,7 @@ export default function Filter() {
                         {category.name}
                     </option>
                 ))}
-            </select>
+            </select> */}
         </aside>
     )
 }

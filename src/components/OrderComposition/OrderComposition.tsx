@@ -30,16 +30,18 @@ export default function OrderComposition() {
                         key={item.id}
                         className="relative flex gap-2"
                     >
-                        <div className="max-w-[83px] rounded-xl bg-surface">
+                        <div className="max-w-[83px] flex items-center rounded-xl bg-surface">
                             <img src={item.image} alt="" />
                         </div>
                         <div className="flex w-full flex-col justify-between p-[5px]">
-                            <p>
+                            <p className="max-w-[150px] text-[12px]">
                                 {item.title}
                             </p>
                             <div className="flex items-center justify-between">
                                 <Counter product={item} showCount />
-                                <h3>{`$${(item.price).toFixed(0)}`}</h3>
+                                <h3>
+                                    {`$${(item.price).toFixed(0)}`}
+                                </h3>
                             </div>
                         </div>
                         <button
