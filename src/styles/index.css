@@ -34,7 +34,7 @@
         background-color: var(--color-surface);
         color: var(--color-ink);
         font-family: var(--font-sans);
-        font-size: 16px;
+        font-size: 1rem;
         line-height: 1.4;
     }
 }
@@ -68,7 +68,7 @@
     .panel {
         position: sticky;
         top: 5rem;
-        height: calc(100dvh - 6rem);
+        height: calc(100dvh - 7rem);
         min-height: 0;
         border-radius: 1rem;
         background-color: #fff;
