@@ -10,7 +10,7 @@ import PostDetails from './components/ProductDetails.tsx'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
-import './styles/index.scss'
+import './styles/index.css'
 
 const queryClient = new QueryClient({
   // defaultOptions: {
