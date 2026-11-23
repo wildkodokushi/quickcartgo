@@ -28,8 +28,6 @@ export default function Filter() {
     })
 
     const handleCategoryChange = (slug: string) => {
-        // const value = e.target.value
-
         if(slug === 'all') {
             searchParams.delete('category')
             setSearchParams(searchParams)
@@ -51,22 +49,6 @@ export default function Filter() {
                     </li>
                 )}
             </ul>
-            {/* <select 
-                name="categories" 
-                id="categories"
-                value={currentCategory}
-                onChange={handleCategoryChange}
-            >
-                <option value="all">All categories</option>
-                {categories?.map((category) => (
-                    <option 
-                        key={category.slug}
-                        value={category.slug}
-                    >
-                        {category.name}
-                    </option>
-                ))}
-            </select> */}
         </aside>
     )
 }

@@ -81,8 +81,8 @@ function ProductsList() {
                                             </span>
                                         </span>
                                     ) : (
-                                        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-neutral-900 px-2 py-0.5 text-[11px] font-semibold text-white">
-                                            {product.category}
+                                        <span className="absolute capitalize whitespace-nowrap bottom-2.5 left-2.5 rounded-full bg-neutral-900 px-2 py-0.5 text-[11px] font-semibold text-white">
+                                            {product.tags[0]}
                                         </span>
                                     )}
                                 </div>

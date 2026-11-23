@@ -9,7 +9,7 @@ export default function App() {
             <Header />
             <div className="app-grid px-4 py-4 text-neutral-900">
                 <Filter />
-                <main className="min-h-[calc(100dvh-6rem)] rounded-2xl bg-white">
+                <main className="min-h-[calc(100dvh-7rem)] rounded-2xl bg-white">
                     <div className="p-4">
                         <Outlet />
                     </div>
