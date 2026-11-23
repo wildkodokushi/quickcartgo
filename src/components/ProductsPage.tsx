@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { BASE_URL, searchProducts } from "../api/api";
 import Loader from "../ui/Loader";
 import Counter from "./Counter";
+import Image from "./Image";
 import NotFound from "./NotFound";
 import type { ProductPreview } from "../types/types";
 import { useOrderStore } from "../store/useOrderStore";
@@ -67,11 +68,10 @@ function ProductsList() {
                             <Link to={`/product/${product.id}`} className="block">
                                 <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-3">
                                     {product.images?.[0] && (
-                                        <img
+                                        <Image
                                             src={product.images[0]}
                                             alt={product.title}
                                             title={product.title}
-                                            className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                                         />
                                     )}
                                     {currentCount > 0 ? (
@@ -102,6 +102,7 @@ function ProductsList() {
                     )
                 })}
             </ul>
+            
         </section>
     )
 }

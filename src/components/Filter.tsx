@@ -20,8 +20,6 @@ async function getAllCategories(): Promise<Category[]> {
 export default function Filter() {
     const [searchParams, setSearchParams] = useSearchParams()
 
-    const currentCategory = searchParams.get('category') || 'all'
-
     const { data: categories } = useQuery({
         queryKey: ['categories'],
         queryFn: getAllCategories

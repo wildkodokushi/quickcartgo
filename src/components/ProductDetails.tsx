@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { BASE_URL } from "../api/api"
 import { useParams } from "react-router"
 import Counter from "./Counter"
+import Image from "./Image"
 import type { Product, ProductPreview } from "../types/types"
 import { useOrderStore } from "../store/useOrderStore"
 
@@ -43,7 +44,7 @@ export default function ProductDetails() {
     })
 
     return (
-        <div className="container flex h-[75vh] items-center">
+        <section className="container flex h-[75vh] items-center">
             <div className="flex w-full justify-between gap-2">
                 <div className="relative max-w-75">
                     {count > 0 && (
@@ -56,9 +57,10 @@ export default function ProductDetails() {
                     <ul className={`grid ${product?.images?.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
                         {product?.images?.map((image, index) => (
                             <li key={index} >
-                                <img 
+                                <Image 
                                     src={image} 
-                                    alt={product?.title}    
+                                    alt={product.title}
+                                    title={product.title}    
                                 />
                             </li>
                         ))}
@@ -82,6 +84,6 @@ export default function ProductDetails() {
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

@@ -1,6 +1,7 @@
 import { useOrderStore } from "../../store/useOrderStore"
 import { Button } from "../Button"
 import Counter from "../Counter"
+import Image from "../Image"
 import OrderCompositionEmpty from "../OrderCompositionEmpty"
 import styles from './OrderComposition.module.scss'
 
@@ -42,8 +43,12 @@ export default function OrderComposition() {
                             key={item.id}
                             className="relative flex gap-2"
                         >
-                            <div className="max-w-[83px] flex items-center rounded-xl bg-surface">
-                                <img src={item.image} alt="" />
+                            <div className="max-w-[83px] aspect-square flex items-center rounded-xl bg-surface">
+                                <Image 
+                                    src={item.image} 
+                                    alt={item.title} 
+                                    title={item.title} 
+                                />
                             </div>
                             <div className="flex w-full flex-col justify-between p-[5px]">
                                 <p className="max-w-[150px] text-[12px]">

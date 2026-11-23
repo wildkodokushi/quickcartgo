@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import type { ProductPreview } from "../types/types"
 import useDebounce from "../hooks/useDebounce"
 import { Link, useSearchParams } from "react-router"
+import { Button } from "./Button"
 
 export interface SearchResponse {
     products: ProductPreview[]
@@ -80,10 +81,11 @@ export default function Search() {
                 onSubmit={(e) => e.preventDefault()}
                 className={`
                     relative z-50 flex h-14 flex-col rounded-[30px]
-                    ${showDropdown ? 'rounded-b-none bg-white' : 'bg-surface'}
+                    ${showDropdown ? 'rounded-b-none' : ''}
+                    ${isOpen ? 'bg-white' : 'bg-surface'}
                 `}
             >
-                <fieldset className="flex h-full w-full items-center gap-2 px-4">
+                <fieldset className="relative flex h-full w-full items-center gap-2 px-4">
                     <svg className="size-5 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <circle cx="11" cy="11" r="7"/>
                         <path d="m20 20-3.5-3.5"/>
@@ -99,6 +101,21 @@ export default function Search() {
                             setIsOpen(true)
                         }}
                     />
+
+                    {searchQuery.length > 0 && (
+                        <Button
+                            onClick={() => {
+                                setSearchQuery('')
+                                setIsOpen(false)
+                            }}
+                            className={`
+                                absolute right-3 text-neutral-400 hover:text-neutral-700
+                                ${isOpen ? 'bg-white hover:bg-white' : 'bg-surface hover:bg-surface'}
+                            `}
+                        >
+                            ✕
+                        </Button>
+                    )}
                 </fieldset>
 
                 {showDropdown && (
