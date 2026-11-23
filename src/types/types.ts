@@ -55,3 +55,16 @@ export type Order = {
     items: OrderItem[]
     totalPrice: number
 }
+
+export type Users = {
+    id: number
+    firstName: string
+    lastName: string
+    maidenName: string
+    age: number
+    gender: string
+    email: string
+    phone: number
+    username: string
+    password: string
+}
