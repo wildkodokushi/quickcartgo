@@ -26,7 +26,7 @@ export type Product = {
 
 export type ProductPreview = Pick<
     Product,
-    'id' | 'title' | 'price' | 'category' | 'stock' | 'images'
+    'id' | 'title' | 'price' | 'category' | 'stock' | 'images' | 'tags'
 >
 
 export type CartProduct = {
