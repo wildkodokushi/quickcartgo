@@ -65,6 +65,10 @@
         grid-template-columns: auto minmax(0, 1fr) auto;
     }
 
+    .app-grid--full {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .panel {
         position: sticky;
         top: 5rem;
