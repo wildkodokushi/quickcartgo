@@ -58,13 +58,9 @@ export type Order = {
 
 export type Users = {
     id: number
+    username: string
+    email: string
     firstName: string
     lastName: string
-    maidenName: string
-    age: number
-    gender: string
-    email: string
-    phone: number
-    username: string
-    password: string
+    image: string
 }
