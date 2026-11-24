@@ -37,6 +37,10 @@
         font-size: 1rem;
         line-height: 1.4;
     }
+    
+    :focus-visible {
+        outline: 2px dashed var(--color-accent);
+    }
 }
 
 @layer components {
