@@ -18,7 +18,7 @@ export const Button: React.FC<ButtonProps> = ({
                 ${variant === 'primary' ? 'bg-black hover:bg-blue-700' : ''}
                 ${variant === 'secondary' ? 'bg-accent hover:bg-accent-dark' : ''}  
                 ${variant === 'danger' ? 'bg-red-500 hover:bg-red-700' : ''} 
-                ${disabled ? 'cursor-not-allowed opacity-50' : ''}
+                ${disabled ? '!cursor-not-allowed opacity-50' : ''}
                 ${className}
             `}
             onClick={onClick}
