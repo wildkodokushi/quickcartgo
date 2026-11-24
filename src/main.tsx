@@ -6,8 +6,11 @@ import { createRoot } from 'react-dom/client'
 import App from './components/App.tsx'
 import ProductsPage from './components/ProductsPage.tsx'
 import PostDetails from './components/ProductDetails.tsx'
+import LoginPage from './pages/Login.tsx'
 
+import RequireAuth from './components/RequireAuth.tsx'
 import Dashboard from './admin/Dashboard.tsx'
+import ProfilePage from './pages/Profile.tsx'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -32,7 +35,13 @@ createRoot(document.getElementById('root')!).render(
             <Route index element={<Navigate to="/products" replace />} />
             <Route path='/products' element={<ProductsPage />} />
             <Route path='/product/:id' element={<PostDetails />} />
-            <Route path='/admin' element={<Dashboard />} />
+            <Route path='/login' element={<LoginPage />} />
+
+            <Route element={<RequireAuth />}>
+              <Route path='/admin' element={<Dashboard />} />
+              <Route path='/profile' element={<ProfilePage />} />
+              <Route path='/checkout' element />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>
