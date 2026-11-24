@@ -1,0 +1,77 @@
+import { Button } from "./Button"
+import { useOrderStore } from "../store/useOrderStore"
+import Counter from "./Counter"
+import Image from "./Image"
+import OrderCompositionEmpty from "./OrderCompositionEmpty"
+
+export default function OrderCompositionList() {
+    const composition = useOrderStore((state) => state.composition)
+    const removeItem = useOrderStore((state) => state.removeItem)
+    const clearComposition = useOrderStore((state) => state.clearComposition)
+
+    const items = Object.values(composition)
+
+    return (
+        <>
+            {items.length > 0 && (
+                <div className="flex items-center justify-between">
+                    <h1 className="text-xl font-bold">Доставка 40 минут</h1>
+                    <Button
+                        variant='danger'
+                        className="rounded-xl text-white"
+                        onClick={() => clearComposition()}
+                    >
+                        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </Button>
+                </div>
+            )}
+
+            {items.length === 0 ? (
+                <OrderCompositionEmpty text="Соберите корзину, а мы всё быстро привезём" />
+            ) : (
+                <ul className="mt-5 grid grid-cols-1 gap-2.5">
+                    {items.map((item) => {
+                        const totalPriceProduct = (item.price * item.count).toFixed(0)
+
+                        return (
+                            <li 
+                                key={item.id}
+                                className="relative flex gap-2 group"
+                            >
+                                <div className="max-w-[83px] aspect-square flex items-center rounded-xl bg-surface">
+                                    <Image 
+                                        src={item.image} 
+                                        alt={item.title} 
+                                        title={item.title} 
+                                    />
+                                </div>
+                                <div className="flex w-full flex-col justify-between p-[5px]">
+                                    <p className="max-w-[150px] text-[12px]">
+                                        {item.title}
+                                    </p>
+                                    <div className="flex items-center justify-between">
+                                        <Counter product={item} showCount />
+                                        <h3>
+                                            {`$${totalPriceProduct}`}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => removeItem(item.id)}
+                                    className='absolute right-[5px] top-[5px] opacity-0 group-hover:opacity-100 cursor-pointer rounded-xl px-2 transition-colors hover:bg-surface'
+                                >
+                                    <span className="flex rotate-45 text-xl">
+                                        +
+                                    </span>
+                                </button>
+                            </li>
+                        )
+                    })}
+                </ul>
+            )}
+        </>
+    )
+}

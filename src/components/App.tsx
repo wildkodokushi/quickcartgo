@@ -1,20 +1,34 @@
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import Header from "../layout/Header";
-import OrderComposition from "./OrderComposition/OrderComposition";
+import OrderComposition from "./OrderComposition";
 import Filter from "./Filter";
 
+const FULL_WIDTH_ROUTES = [
+    '/login',
+    '/register',
+    '/profile',
+    '/admin'
+]
+
 export default function App() {
+    const { pathname } = useLocation()
+    const isFullWidth = FULL_WIDTH_ROUTES.some((route) => pathname.startsWith(route))
+
     return (
         <>
             <Header />
-            <div className="app-grid px-4 py-4 text-neutral-900">
-                <Filter />
+            <div className={`
+                    app-grid px-4 py-4 text-neutral-900
+                    ${isFullWidth ? 'app-grid--full' : ''}
+                `}
+            >
+                {!isFullWidth && <Filter />}
                 <main className="min-h-[calc(100dvh-7rem)] rounded-2xl bg-white">
                     <div className="p-4">
                         <Outlet />
                     </div>
                 </main>
-                <OrderComposition />
+                {!isFullWidth && <OrderComposition />}
             </div>
         </>
     )

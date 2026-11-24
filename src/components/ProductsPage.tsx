@@ -96,7 +96,10 @@ function ProductsList() {
                             </Link>
 
                             <div className="mt-2.5">
-                                <Counter product={product} />
+                                <Counter 
+                                    product={product} 
+                                    variant='card'
+                                />
                             </div>
                         </li>
                     )
