@@ -31,13 +31,8 @@ export default function Dashboard() {
                     <span>{user.id}</span>
                     <span>{user.firstName}</span>
                     <span>{user.lastName}</span>
-                    <span>{user.maidenName}</span>
-                    <span>{user.age}</span>
-                    <span>{user.gender}</span>
                     <span>{user.email}</span>
-                    <span>{user.phone}</span>
                     <span>{user.username}</span>
-                    <span>{user.password}</span>
                 </li>
             )}
         </ul>
