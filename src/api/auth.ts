@@ -26,7 +26,7 @@ export async function loginUser(username: string, password: string): Promise<Aut
 export async function getMe(token: string): Promise<Users> {
     const res = await fetch(`${BASE_URL}/auth/me`, {
         method: 'GET',
-        headers: { Authoization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}` },
         credentials: 'include'
     })
 
