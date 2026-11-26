@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react"
-import { registerUser } from "../api/auth"
+import { loginUser, registerUser } from "../api/auth"
 import Field from "../components/Field"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { Button } from "../components/Button"
+import { useAuthStore } from "../store/useAuthStore"
 
 const fieldStyles = 'flex-col items-start !p-0'
 const inputStyles = '!bg-surface rounded-full p-3'
@@ -19,6 +20,10 @@ export default function RegisterPage() {
     const [isPending, setIsPending] = useState(false)
 
     const inputRef = useRef<HTMLInputElement>(null)
+
+    const login = useAuthStore((state) => state.login)
+
+    const navigate = useNavigate()
 
     const FIELDS = [firstname, lastname, username, password]
 
@@ -60,6 +65,10 @@ export default function RegisterPage() {
             }
 
             await registerUser(newPost)
+
+            const user = await loginUser(username, password)
+            login(user)
+            navigate('/profile', { replace: true })
         } catch {
             setError('Ошибка при регистрации. Попробуйте позже')
         } finally {

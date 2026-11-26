@@ -69,6 +69,7 @@ export default function LoginPage() {
                     <Field
                         id="password"
                         label="Пароль:"
+                        type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         wrapperClassName={fieldStyles}
