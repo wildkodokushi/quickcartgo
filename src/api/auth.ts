@@ -1,9 +1,12 @@
 import type { Users } from "../types/types";
 import { BASE_URL } from "./api";
 
+type RoleType = 'admin' | 'moderator' | 'user'
+
 export type AuthUser = Users & {
     accessToken: string
     refreshToken: string
+    role: RoleType
 }
 
 export async function loginUser(username: string, password: string): Promise<AuthUser> {
