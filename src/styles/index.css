@@ -41,6 +41,11 @@
     :focus-visible {
         outline: 2px dashed var(--color-accent);
     }
+
+    ::selection {
+        background-color: #df2b5284;
+        color: #FFFFFF;
+    }
 }
 
 @layer components {
