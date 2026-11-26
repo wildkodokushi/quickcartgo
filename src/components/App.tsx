@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router";
 import Header from "../layout/Header";
 import OrderComposition from "./OrderComposition";
 import Filter from "./Filter";
+import CartDrawer from "./CartDrawler";
 
 const FULL_WIDTH_ROUTES = [
     '/login',
@@ -28,6 +29,7 @@ export default function App() {
                     </div>
                 </main>
                 {!isFullWidth && <OrderComposition />}
+                <CartDrawer />
             </div>
         </>
     )
