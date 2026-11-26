@@ -6,13 +6,6 @@ export type AuthUser = Users & {
     refreshToken: string
 }
 
-type RegistrationFields = {
-    firstname: string
-    lastname: string
-    username: string
-    password: string
-}
-
 export async function loginUser(username: string, password: string): Promise<AuthUser> {
     const res = await fetch(`${BASE_URL}/auth/login`, {
         method: 'POST',
@@ -41,7 +34,7 @@ export async function getMe(token: string): Promise<Users> {
     return res.json()
 }
 
-export async function registerUser(user: RegistrationFields): Promise<Users> {
+export async function registerUser(user: Users): Promise<Users> {
     const res = await fetch(`${BASE_URL}/users/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
