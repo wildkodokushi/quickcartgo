@@ -83,7 +83,7 @@ export default function Search() {
                 className={`
                     relative z-50 flex h-14 flex-col rounded-[30px]
                     ${showDropdown ? 'rounded-b-none' : ''}
-                    ${isOpen ? 'bg-white' : 'bg-surface'}
+                    ${isOpen ? 'bg-white' : 'bg-surface hover:bg-black/10'}
                 `}
             >
                 <Field

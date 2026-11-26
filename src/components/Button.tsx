@@ -15,13 +15,14 @@ export const Button: React.FC<ButtonProps> = ({
         <button 
             className={`
                 cursor-pointer rounded-full p-2 text-xl transition-colors
-                ${variant === 'primary' ? 'bg-black hover:bg-blue-700' : ''}
+                ${variant === 'primary' ? 'bg-surface hover:bg-black/10' : ''}
                 ${variant === 'secondary' ? 'bg-accent hover:bg-accent-dark' : ''}  
                 ${variant === 'danger' ? 'bg-red-500 hover:bg-red-700' : ''} 
                 ${disabled ? '!cursor-not-allowed opacity-50' : ''}
                 ${className}
             `}
             onClick={onClick}
+            disabled={disabled}
         >
             {isLoading ? 'Загрузка...' : children}
         </button>

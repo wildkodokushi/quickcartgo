@@ -39,7 +39,7 @@ export default function Filter() {
             <ul className="flex flex-col gap-1">
                 {categories?.map((category) => 
                     <li 
-                        className="max-w-fit cursor-pointer bg-surface p-2 rounded-full"
+                        className="max-w-fit cursor-pointer bg-surface hover:bg-black/10 p-2 rounded-full"
                         key={category.slug} 
                         onClick={() => handleCategoryChange(category.slug)}
                     >

@@ -31,7 +31,7 @@ export default function Counter({ product, showCount=false, className='', varian
 
     const variants: Record<VariantType, string> = {
         card: `bg-accent/5 hover:bg-accent/10 text-accent ${count > 0 ? 'bg-accent/100 text-white hover:bg-accent/90' : ''}`,
-        cart: 'bg-surface/90 hover:bg-surface'
+        cart: 'bg-surface hover:bg-black/10'
     }
 
     return (
