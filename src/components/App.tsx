@@ -6,7 +6,6 @@ import Filter from "./Filter";
 const FULL_WIDTH_ROUTES = [
     '/login',
     '/register',
-    '/profile',
     '/admin'
 ]
 

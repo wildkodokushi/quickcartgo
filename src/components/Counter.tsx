@@ -42,7 +42,7 @@ export default function Counter({ product, showCount=false, className='', varian
         `}>
             {count > 0 ? (
                 <Button 
-                    className={`${buttonStyles}`}
+                    className={buttonStyles}
                     onClick={handleDecrement}
                     disabled={count <= 0}
                 >
@@ -59,7 +59,7 @@ export default function Counter({ product, showCount=false, className='', varian
                 {showCount ? count : `$${product.price.toFixed(0)}`}
             </span>
             <Button 
-                className={`${buttonStyles}`}
+                className={buttonStyles}
                 onClick={handleIncrement}
                 disabled={count >= product.stock}
             >

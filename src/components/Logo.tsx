@@ -9,7 +9,7 @@ export default function Logo() {
             aria-label="Магазин — на главную"
         >
             <img 
-                className='max-h-17'
+                className='max-h-15'
                 src={logo} 
                 alt="Логотип магазина" 
             />

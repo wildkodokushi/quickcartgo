@@ -76,7 +76,7 @@ function ProductsList() {
                                     )}
                                     {currentCount > 0 ? (
                                         <span className="absolute flex h-full w-full items-center justify-center rounded-none bg-gray-500/50">
-                                            <span className="animate-slide-up text-[40px] text-white">
+                                            <span className="animate-slide-up text-[40px] text-white select-none">
                                                 {currentCount}
                                             </span>
                                         </span>
