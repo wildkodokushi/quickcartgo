@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState, type ReactEventHandler } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/Button";
+import { Link } from "react-router";
 import { loginUser } from "../api/auth";
 import Field from "../components/Field";
+import { useAuthStore } from "../store/useAuthStore";
+import { useLocation, useNavigate } from "react-router";
 
 const fieldStyles = 'flex-col items-start !p-0'
 const inputStyles = '!bg-surface rounded-full p-3'
@@ -9,19 +12,39 @@ const inputStyles = '!bg-surface rounded-full p-3'
 export default function LoginPage() {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
+    const [error, setError] = useState('')
+    const [isPending, setIsPending] = useState(false)
 
-    const fieldsIsEmpty = username.trim().length === 0 || password.trim().length === 0
+    const inputRef = useRef<HTMLInputElement>(null)
 
-    const loginRef = useRef<HTMLInputElement>(null)
+    const login = useAuthStore((state) => state.login)
+    
+    const navigate = useNavigate()
+    const location = useLocation()
+
+    const to = username === 'admin' && password === 'admin' ? '/admin' : '/profile'
+    const from = location.state?.from?.pathname || to
+
+    const hasEmptyFields = [username, password].some(field => field.trim().length === 0)
 
     useEffect(() => {
-        loginRef.current?.focus()
+        inputRef.current?.focus()
     }, [])
 
-    const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
+        setError('')
+        setIsPending(true)
 
-        loginUser(username, password)
+        try {
+            const user = await loginUser(username, password)
+            login(user)
+            navigate(from, { replace: true })
+        } catch {
+            setError('Неверный логин или пароль')
+        } finally {
+            setIsPending(false)
+        }
     }
 
     return (
@@ -32,13 +55,13 @@ export default function LoginPage() {
                 </h1>
                 <form 
                     className="pt-3 flex flex-col gap-3 w-80"
-                    onSubmit={onSubmit}
+                    onSubmit={handleSubmit}
                 >
                     <Field
                         id="username"
                         label="Логин:"
                         value={username}
-                        ref={loginRef}
+                        ref={inputRef}
                         onChange={(e) => setUsername(e.target.value)}
                         wrapperClassName={fieldStyles}
                         inputClassName={inputStyles}
@@ -51,13 +74,25 @@ export default function LoginPage() {
                         wrapperClassName={fieldStyles}
                         inputClassName={inputStyles}
                     />
+                    {error && (
+                        <div className="text-red-700">
+                            {error}
+                        </div>
+                    )}
                     <Button 
                         className="text-white mt-2"
                         variant='secondary'
-                        disabled={fieldsIsEmpty}
+                        isLoading={isPending}
+                        disabled={hasEmptyFields}
                     >
                         Войти
                     </Button>
+                    <Link 
+                        to='/register'
+                        className="text-black/50 hover:text-black"
+                    >
+                        Ещё не зарегистрированы?
+                    </Link>
                 </form>
             </div>
         </section>
