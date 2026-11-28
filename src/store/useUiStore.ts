@@ -2,20 +2,20 @@ import { create } from "zustand"
 
 interface UiState {
     isProfileOpen: boolean
-    isCartOpen: boolean
+    isCheckoutOpen: boolean
     openProfile: () => void
     closeProfile: () => void
-    openCart: () => void
-    closeCart: () => void
+    openCheckout: () => void
+    closeCheckout: () => void
 }
 
 export const useUiStore = create<UiState>()((set) => ({
     isProfileOpen: false,
-    isCartOpen: false,
+    isCheckoutOpen: false,
 
-    openProfile: () => set({ isProfileOpen: true, isCartOpen: false }),
+    openProfile: () => set({ isProfileOpen: true, isCheckoutOpen: false }),
     closeProfile: () => set({ isProfileOpen: false }),
 
-    openCart: () => set({ isCartOpen: true, isProfileOpen: false }),
-    closeCart: () => set({ isCartOpen: false }),
+    openCheckout: () => set({ isCheckoutOpen: true, isProfileOpen: false }),
+    closeCheckout: () => set({ isCheckoutOpen: false }),
 }))
