@@ -96,6 +96,7 @@ export default function Search() {
                         setSearchQuery(e.target.value)
                         setIsOpen(true)
                     }}
+                    inputClassName="outline-none"
                     leading={
                         <svg className="size-5 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                             <circle cx="11" cy="11" r="7"/>

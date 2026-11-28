@@ -31,8 +31,10 @@ export default function Drawer({isOpen, onClose, children}: DrawlerProps) {
                 onClick={onClose}
                 className="absolute inset-0 animate-fade-in bg-black/50"
             />
-            <aside className="absolute right-0 top-0 h-full w-full max-w-md animate-slide-in-right overflow-y-auto bg-white p-6 shadow-2xl">
-                {children}
+            <aside className="absolute right-0 top-0 h-full w-full max-w-fit animate-slide-in-right overflow-y-autщ p-7">
+                <div className="bg-surface w-full h-full rounded-4xl p-6">
+                    {children}
+                </div>
             </aside>
         </div>
     )

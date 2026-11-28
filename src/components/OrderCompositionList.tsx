@@ -3,6 +3,7 @@ import { useOrderStore } from "../store/useOrderStore"
 import Counter from "./Counter"
 import Image from "./Image"
 import OrderCompositionEmpty from "./OrderCompositionEmpty"
+import { useNavigate } from "react-router"
 
 export default function OrderCompositionList() {
     const composition = useOrderStore((state) => state.composition)
@@ -10,6 +11,8 @@ export default function OrderCompositionList() {
     const clearComposition = useOrderStore((state) => state.clearComposition)
 
     const items = Object.values(composition)
+
+    const navigate = useNavigate()
 
     return (
         <>
@@ -39,6 +42,7 @@ export default function OrderCompositionList() {
                         return (
                             <li 
                                 key={item.id}
+                                onClick={() => navigate(`product/${item.id}`)}
                                 className="relative flex gap-2 group"
                             >
                                 <div className="max-w-[83px] aspect-square flex items-center rounded-xl bg-surface">

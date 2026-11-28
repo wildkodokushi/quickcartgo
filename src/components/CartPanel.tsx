@@ -1,14 +1,10 @@
-import { useNavigate } from "react-router"
 import { useOrderStore } from "../store/useOrderStore"
 import { Button } from "./Button"
-import CartDrawer from "./CartDrawler"
 import OrderCompositionList from "./OrderCompositionList"
 import { useUiStore } from "../store/useUiStore"
 
 export default function OrderComposition() {
-    const navigate = useNavigate()
-
-    const { openCart } = useUiStore()
+    const openCheckout = useUiStore((state) => state.openCheckout)
     const composition = useOrderStore((state) => state.composition)
 
     const items = Object.values(composition)
@@ -23,21 +19,19 @@ export default function OrderComposition() {
             <div className="mt-auto flex flex-col items-center gap-3">
                 {items.length > 0 && (
                     <div className="flex flex-col items-center gap-1">
-                        Итого
+                        <span>Итого</span>
                         <h3>{`$${totalPrice}`}</h3>
                     </div>
                 )}
                 <Button
                     variant='secondary'
                     className="w-full text-white"
-                    onClick={openCart}
-                    disabled={items.length === 0 ? true : false}
+                    onClick={openCheckout}
+                    disabled={items.length === 0}
                 >
-                    {items.length === 0 ? (
-                        <span>Заказ от $50</span>
-                    ) : (
-                        <span>Продолжить</span>
-                    )}
+                    <span>
+                        {items.length === 0 ? 'Заказ от $50' : 'Продолжить'}
+                    </span>
                 </Button>
             </div>
 

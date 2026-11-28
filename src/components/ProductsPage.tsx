@@ -53,7 +53,11 @@ function ProductsList() {
         <section>
 
             {isLoading && <Loader />}
-            {isError && <div>Загрузка товаров...</div>}
+            {isError && 
+                <div className="flex justify-center items-center h-[70vh]">
+                    Загрузка товаров...
+                </div>
+            }
 
             {!isLoading && !isError && products?.length === 0 && (
                 <NotFound text='Ничего такого не нашлось' />
