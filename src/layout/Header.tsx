@@ -3,13 +3,13 @@ import { Button } from "../components/Button"
 import Logo from "../components/Logo"
 import { useNavigate } from "react-router"
 import { useAuthStore } from "../store/useAuthStore"
+import { useUiStore } from "../store/useUiStore"
 
 export default function Header() {
     const isAuth = useAuthStore((state) => state.user)
+    const openProfile = useUiStore((state) => state.openProfile)
     
     const navigate = useNavigate()
-
-    const to = isAuth ? '/profile' : '/login'
 
     return (
         <header className="sticky top-0 z-40 bg-white rounded-b-2xl">
@@ -18,7 +18,7 @@ export default function Header() {
                 <Search />
                 <div className="h-14 hidden xl:flex items-center justify-end gap-2">
                     <Button
-                        onClick={() => navigate(to)}
+                        onClick={isAuth ? openProfile : () => navigate('/login')}
                         variant={isAuth ? "primary" : "secondary"}
                         className={`
                             px-5 h-full text-sm font-semibold w-full
