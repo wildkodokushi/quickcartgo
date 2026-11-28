@@ -64,12 +64,20 @@ export default function RegisterPage() {
                 password
             }
 
-            await registerUser(newPost)
+            const registeredUser = await registerUser(newPost)
 
-            const user = await loginUser(username, password)
-            login(user)
-            navigate('/profile', { replace: true })
-        } catch {
+            const mockAuthUser = {
+                ...registeredUser,
+                accessToken: "fake-access-token",
+                refreshToken: "fake-refresh-token",
+                role: "user" as const
+            }
+
+            login(mockAuthUser)
+            navigate('/products', { replace: true })
+        } catch(err) {
+            console.log(err);
+            
             setError('Ошибка при регистрации. Попробуйте позже')
         } finally {
             setIsPending(false)
