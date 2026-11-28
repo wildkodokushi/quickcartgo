@@ -29,9 +29,8 @@ export default function Dashboard() {
             {users?.map((user) => 
                 <li>
                     <span>{user.id}</span>
-                    <span>{user.firstName}</span>
-                    <span>{user.lastName}</span>
-                    <span>{user.email}</span>
+                    <span>{user.firstname}</span>
+                    <span>{user.lastname}</span>
                     <span>{user.username}</span>
                 </li>
             )}
