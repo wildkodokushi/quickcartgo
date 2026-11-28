@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router";
 import Header from "../layout/Header";
 import Filter from "./Filter";
 import CartPanel from "./CartPanel";
-import ProfileDrawer from "./ProfileDrawler";
+import ProfileDrawer from "./ProfileDrawer";
 import CheckoutDrawer from "./CheckoutDrawer";
 
 const FULL_WIDTH_ROUTES = [

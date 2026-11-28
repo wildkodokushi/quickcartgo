@@ -42,30 +42,34 @@ export default function OrderCompositionList() {
                         return (
                             <li 
                                 key={item.id}
-                                onClick={() => navigate(`product/${item.id}`)}
-                                className="relative flex gap-2 group"
+                                className="relative group cursor-pointer"
                             >
-                                <div className="max-w-[83px] aspect-square flex items-center rounded-xl bg-surface">
-                                    <Image 
-                                        src={item.image} 
-                                        alt={item.title} 
-                                        title={item.title} 
-                                    />
-                                </div>
-                                <div className="flex w-full flex-col justify-between p-[5px]">
-                                    <p className="max-w-[150px] text-[12px]">
-                                        {item.title}
-                                    </p>
-                                    <div className="flex items-center justify-between">
-                                        <Counter product={item} showCount />
-                                        <h3>
-                                            {`$${totalPriceProduct}`}
-                                        </h3>
+                                <div 
+                                    className="flex gap-2" 
+                                    onClick={() => navigate(`product/${item.id}`)}
+                                >
+                                    <div className="max-w-20.75 aspect-square flex items-center rounded-xl bg-surface">
+                                        <Image 
+                                            src={item.image} 
+                                            alt={item.title} 
+                                            title={item.title}
+                                        />
+                                    </div>
+                                    <div className="flex w-full flex-col justify-between p-1.25">
+                                        <p className="max-w-37.5 text-[12px]">
+                                            {item.title}
+                                        </p>
+                                        <div className="flex items-center justify-between">
+                                            <Counter product={item} showCount />
+                                            <h3>
+                                                {`$${totalPriceProduct}`}
+                                            </h3>
+                                        </div>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => removeItem(item.id)}
-                                    className='absolute right-[5px] top-[5px] opacity-0 group-hover:opacity-100 cursor-pointer rounded-xl px-2 transition-colors hover:bg-surface'
+                                    className='absolute right-1.25 top-1.25 opacity-0 group-hover:opacity-100 cursor-pointer rounded-xl px-2 transition-colors hover:bg-surface'
                                 >
                                     <span className="flex rotate-45 text-xl">
                                         +

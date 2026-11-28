@@ -1,12 +1,12 @@
 import { useEffect, type ReactNode } from "react"
 
-type DrawlerProps = {
+type DrawerProps = {
     isOpen: boolean
     onClose: () => void
     children: ReactNode
 }
 
-export default function Drawer({isOpen, onClose, children}: DrawlerProps) {
+export default function Drawer({isOpen, onClose, children}: DrawerProps) {
     useEffect(() => {
         if(!isOpen) return
 

@@ -53,7 +53,7 @@ export default function Counter({ product, showCount=false, className='', varian
             )}
             <span className={`
                     ${count > 0 ? 'text-white' : 'text-black'}
-                    ${variant === 'cart' ? '!text-black' : ''}
+                    ${variant === 'cart' ? 'text-black!' : ''}
                 `}
             >
                 {showCount ? count : `$${product.price.toFixed(0)}`}
