@@ -14,7 +14,10 @@ export default function OrderComposition() {
     return (
         <aside className="panel hidden flex-col overflow-y-auto p-6 xl:flex">
 
-            <OrderCompositionList />
+            <div className="overflow-y-scroll scrollbar-none relative">
+                <OrderCompositionList />
+                <div className="sticky bottom-0 bg-linear-to-t from-white via-white/80 to-transparent w-full h-24 pointer-events-none"></div>
+            </div>
 
             <div className="mt-auto flex flex-col items-center gap-3">
                 {items.length > 0 && (

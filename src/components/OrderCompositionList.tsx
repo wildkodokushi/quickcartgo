@@ -42,13 +42,13 @@ export default function OrderCompositionList() {
                         return (
                             <li 
                                 key={item.id}
-                                className="relative group cursor-pointer"
+                                className="relative group"
                             >
-                                <div 
-                                    className="flex gap-2" 
-                                    onClick={() => navigate(`product/${item.id}`)}
-                                >
-                                    <div className="max-w-20.75 aspect-square flex items-center rounded-xl bg-surface">
+                                <div className="flex gap-2">
+                                    <div 
+                                        className="max-w-20.75 aspect-square flex items-center rounded-xl bg-surface cursor-pointer"
+                                        onClick={() => navigate(`product/${item.id}`)}
+                                    >
                                         <Image 
                                             src={item.image} 
                                             alt={item.title} 

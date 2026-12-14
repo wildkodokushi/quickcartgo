@@ -4,6 +4,8 @@ import Filter from "./Filter";
 import CartPanel from "./CartPanel";
 import ProfileDrawer from "./ProfileDrawer";
 import CheckoutDrawer from "./CheckoutDrawer";
+import Map from "./Map";
+import { useAuthStore } from "../store/useAuthStore";
 
 const FULL_WIDTH_ROUTES = [
     '/login',
@@ -12,6 +14,8 @@ const FULL_WIDTH_ROUTES = [
 ]
 
 export default function App() {
+    const isAuth = useAuthStore((state) => state.user)
+
     const { pathname } = useLocation()
     const isFullWidth = FULL_WIDTH_ROUTES.some((route) => pathname.startsWith(route))
 
@@ -29,9 +33,15 @@ export default function App() {
                         <Outlet />
                     </div>
                 </main>
-                {!isFullWidth && <CartPanel />}
-                <ProfileDrawer />
-                <CheckoutDrawer />
+                {isAuth ? (
+                    <>
+                        {!isFullWidth && <CartPanel />}
+                        <ProfileDrawer />
+                        <CheckoutDrawer />
+                    </>
+                ) : (
+                    <Map />
+                )}
             </div>
         </>
     )
