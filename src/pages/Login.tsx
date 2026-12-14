@@ -22,7 +22,7 @@ export default function LoginPage() {
     const navigate = useNavigate()
     const location = useLocation()
 
-    const to = username === 'admin' && password === 'admin' ? '/admin' : '/profile'
+    const to = username === 'admin' && password === 'admin' ? '/admin' : '/products'
     const from = location.state?.from?.pathname || to
 
     const hasEmptyFields = [username, password].some(field => field.trim().length === 0)
