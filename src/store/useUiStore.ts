@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import { persist } from "zustand/middleware"
 
 interface UiState {
     isProfileOpen: boolean
@@ -9,13 +10,21 @@ interface UiState {
     closeCheckout: () => void
 }
 
-export const useUiStore = create<UiState>()((set) => ({
-    isProfileOpen: false,
-    isCheckoutOpen: false,
+export const useUiStore = create<UiState>() (
+    persist(
+        (set) => ({
+            isProfileOpen: false,
+            isCheckoutOpen: false,
 
-    openProfile: () => set({ isProfileOpen: true, isCheckoutOpen: false }),
-    closeProfile: () => set({ isProfileOpen: false }),
+            openProfile: () => set({ isProfileOpen: true, isCheckoutOpen: false }),
+            closeProfile: () => set({ isProfileOpen: false }),
 
-    openCheckout: () => set({ isCheckoutOpen: true, isProfileOpen: false }),
-    closeCheckout: () => set({ isCheckoutOpen: false }),
-}))
+            openCheckout: () => set({ isCheckoutOpen: true, isProfileOpen: false }),
+            closeCheckout: () => set({ isCheckoutOpen: false }),
+        }),
+
+        {
+            name: 'ui-storage'
+        }
+    )
+)
