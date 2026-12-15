@@ -1,5 +1,6 @@
 import { useOrderStore } from "../store/useOrderStore"
 import type { CartProduct } from "../types/types"
+import { formatPrice } from "../lib/price"
 import { Button } from "./Button"
 
 type VariantType = 'card' | 'cart'
@@ -13,7 +14,7 @@ type CounterProps = {
 
 const buttonStyles = 'bg-transparent text-[30px] leading-none hover:bg-transparent !px-1 !py-0 text-current'
 
-export default function Counter({ product, showCount=false, className='', variant='cart' }: CounterProps) {
+export default function Counter({ product, showCount = false, className = '', variant = 'cart' }: CounterProps) {
     const count = useOrderStore((state) => state.composition[product.id]?.count || 0)
     const updateItem = useOrderStore((state) => state.updateItem)
 
@@ -41,10 +42,10 @@ export default function Counter({ product, showCount=false, className='', varian
             ${className}
         `}>
             {count > 0 ? (
-                <Button 
+                <Button
                     className={buttonStyles}
                     onClick={handleDecrement}
-                    disabled={count <= 0}
+                    aria-label="Убрать один"
                 >
                     -
                 </Button>
@@ -56,12 +57,13 @@ export default function Counter({ product, showCount=false, className='', varian
                     ${variant === 'cart' ? 'text-black!' : ''}
                 `}
             >
-                {showCount ? count : `$${product.price.toFixed(0)}`}
+                {showCount ? count : formatPrice(product.price)}
             </span>
-            <Button 
+            <Button
                 className={buttonStyles}
                 onClick={handleIncrement}
                 disabled={count >= product.stock}
+                aria-label="Добавить один"
             >
                 +
             </Button>

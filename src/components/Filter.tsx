@@ -1,50 +1,51 @@
 import { useQuery } from "@tanstack/react-query"
-import { BASE_URL } from "../api/api"
 import { useSearchParams } from "react-router"
-
-type Category = {
-    slug: string
-    name: string
-}
-
-async function getAllCategories(): Promise<Category[]> {
-    const res = await fetch(`${BASE_URL}/products/categories`)
-
-    if(!res.ok) {
-        throw new Error(`ERROR: ${res.status}`)
-    }
-
-    return res.json()
-}
+import { getCategories } from "../api/catalog"
+import { categoryLabel } from "../lib/categories"
 
 export default function Filter() {
     const [searchParams, setSearchParams] = useSearchParams()
 
+    const currentCategory = searchParams.get('category') || 'all'
+
     const { data: categories } = useQuery({
         queryKey: ['categories'],
-        queryFn: getAllCategories
+        queryFn: getCategories,
+        staleTime: Infinity
     })
 
     const handleCategoryChange = (slug: string) => {
-        if(slug === 'all') {
-            searchParams.delete('category')
-            setSearchParams(searchParams)
+        if (slug === 'all') {
+            setSearchParams({})
         } else {
             setSearchParams({ category: slug })
         }
     }
 
+    const items = [
+        { slug: 'all', name: 'Все товары' },
+        ...(categories ?? []).map((category) => ({
+            slug: category.slug,
+            name: categoryLabel(category.slug, category.name)
+        }))
+    ]
+
     return (
         <aside className="panel hidden overflow-y-auto scrollbar-none md:block">
             <div className="relative">
                 <ul className="flex flex-wrap gap-3 p-4">
-                    {categories?.map((category) => 
-                        <li 
-                            className="max-w-fit cursor-pointer bg-surface hover:bg-black/10 p-2 rounded-full"
-                            key={category.slug} 
-                            onClick={() => handleCategoryChange(category.slug)}
-                        >
-                            {category.name}
+                    {items.map((category) =>
+                        <li key={category.slug}>
+                            <button
+                                type="button"
+                                className={`
+                                    max-w-fit cursor-pointer rounded-full p-2 text-left transition-colors
+                                    ${currentCategory === category.slug ? 'bg-accent text-white' : 'bg-surface hover:bg-black/10'}
+                                `}
+                                onClick={() => handleCategoryChange(category.slug)}
+                            >
+                                {category.name}
+                            </button>
                         </li>
                     )}
                 </ul>

@@ -1,27 +1,28 @@
-import { Navigate, Outlet, useLocation } from "react-router";
-import { useAuthStore } from "../store/useAuthStore";
+import { Navigate, Outlet, useLocation } from "react-router"
+import { useAuthStore } from "../store/useAuthStore"
+import type { Role } from "../types/types"
 
-export default function RequireAuth() {
+type RequireAuthProps = {
+    role?: Role
+}
+
+export default function RequireAuth({ role }: RequireAuthProps) {
     const user = useAuthStore((state) => state.user)
     const token = useAuthStore((state) => state.token)
-    const location = useLocation()
+    const { pathname, search } = useLocation()
 
-    if(!token) {
+    if (!token || !user) {
         return (
-            <Navigate 
-                to='/login' 
+            <Navigate
+                to={{ pathname: '/login', search }}
                 replace
-                state={{ from: location }}
+                state={{ from: pathname }}
             />
         )
     }
 
-    if(user?.role === 'admin') {
-        return (
-            <Navigate
-                to='/admin'
-            />
-        )
+    if (role && user.role !== role) {
+        return <Navigate to="/" replace />
     }
 
     return <Outlet />

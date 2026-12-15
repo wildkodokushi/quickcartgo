@@ -1,40 +1,83 @@
-import { useOrderStore } from "../store/useOrderStore"
+import { selectTotalPrice, useOrderStore, selectTotalCount } from "../store/useOrderStore"
+import { selectHasAddress, useDeliveryStore } from "../store/useDeliveryStore"
 import { Button } from "./Button"
 import OrderCompositionList from "./OrderCompositionList"
-import { useUiStore } from "../store/useUiStore"
+import { useOverlay } from "../hooks/useOverlay"
+import { formatPrice } from "../lib/price"
+import { MIN_ORDER_SUM } from "../config"
+import { useLocation } from "react-router"
+import { CartIcon, PinIcon } from "../ui/icons"
 
-export default function OrderComposition() {
-    const openCheckout = useUiStore((state) => state.openCheckout)
-    const composition = useOrderStore((state) => state.composition)
+export default function CartPanel() {
+    const { open } = useOverlay()
+    const isEmpty = useOrderStore((state) => Object.keys(state.composition).length === 0)
+    const totalPrice = useOrderStore(selectTotalPrice)
 
-    const items = Object.values(composition)
+    const street = useDeliveryStore((state) => state.address.street)
+    const hasAddress = useDeliveryStore(selectHasAddress)
+    const cartCount = useOrderStore(selectTotalCount)
 
-    const totalPrice = (items.reduce((sum, item) => sum + item.price * item.count, 0)).toFixed(0)
+    const {pathname} = useLocation()
+
+    const isAdminArea = pathname.startsWith('/admin')
+
+    const belowMinimum = totalPrice < MIN_ORDER_SUM
+
+    const buttonLabel = isEmpty
+        ? `Заказ от ${formatPrice(MIN_ORDER_SUM)}`
+        : belowMinimum
+            ? `Ещё ${formatPrice(MIN_ORDER_SUM - totalPrice)} до заказа`
+            : 'Продолжить'
 
     return (
         <aside className="panel hidden flex-col overflow-y-auto p-6 xl:flex">
 
-            <div className="overflow-y-scroll scrollbar-none relative">
+            {!isAdminArea && (
+                <>
+                    <Button
+                        onClick={() => open('/address')}
+                        aria-label="Адрес доставки"
+                        className="flex max-h-max min-w-0 items-center gap-2 px-4 text-sm font-semibold xl:flex-1"
+                    >
+                        <PinIcon className="size-5 shrink-0" />
+                        <span className="hidden truncate xl:inline">
+                            {hasAddress ? street : 'Укажите адрес'}
+                        </span>
+                    </Button>
+                    <Button
+                        onClick={() => open('/checkout')}
+                        aria-label="Корзина"
+                        className="relative flex h-full items-center px-4 xl:hidden"
+                    >
+                        <CartIcon className="size-5" />
+                        {cartCount > 0 && (
+                            <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-accent px-1 text-center text-xs text-white">
+                                {cartCount}
+                            </span>
+                        )}
+                    </Button>
+                </>
+            )}
+
+            <div className="overflow-y-scroll scrollbar-none relative pt-5">
                 <OrderCompositionList />
                 <div className="sticky bottom-0 bg-linear-to-t from-white via-white/80 to-transparent w-full h-24 pointer-events-none"></div>
             </div>
 
             <div className="mt-auto flex flex-col items-center gap-3">
-                {items.length > 0 && (
+                {!isEmpty && (
                     <div className="flex flex-col items-center gap-1">
                         <span>Итого</span>
-                        <h3>{`$${totalPrice}`}</h3>
+                        <h3>{formatPrice(totalPrice)}</h3>
                     </div>
                 )}
                 <Button
                     variant='secondary'
                     className="w-full text-white"
-                    onClick={openCheckout}
-                    disabled={items.length === 0}
+                    onClick={() => open('/checkout')}
+                    disabled={isEmpty || belowMinimum}
                 >
-                    <span>
-                        {items.length === 0 ? 'Заказ от $50' : 'Продолжить'}
-                    </span>
+                    <span>{buttonLabel}</span>
                 </Button>
             </div>
 
