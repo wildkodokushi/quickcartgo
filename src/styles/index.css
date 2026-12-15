@@ -48,6 +48,14 @@
     }
 }
 
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 @layer base {
     body {
         min-height: 100dvh;
@@ -57,7 +65,7 @@
         font-size: 1rem;
         line-height: 1.4;
     }
-    
+
     :focus-visible {
         outline: 2px dashed var(--color-accent);
     }
@@ -90,18 +98,20 @@
         }
     }
 
-    @media (min-width: 80rem) {
-        .app-grid {
-            grid-template-columns: var(--layout-side-l) minmax(0, 1fr) var(--layout-side-r);
-        }
-    }
-
     .app-grid--header {
         grid-template-columns: auto minmax(0, 1fr) auto;
     }
 
-    .app-grid--full {
-        grid-template-columns: minmax(0, 1fr);
+    @media (min-width: 48rem) {
+        .app-grid--header {
+            grid-template-columns: var(--layout-side-l) minmax(0, 1fr) auto;
+        }
+    }
+
+    @media (min-width: 80rem) {
+        .app-grid--header {
+            grid-template-columns: var(--layout-side-l) minmax(0, 1fr) var(--layout-side-r);
+        }
     }
 
     .panel {
@@ -111,5 +121,31 @@
         min-height: 0;
         border-radius: 1rem;
         background-color: #fff;
+    }
+
+    .map-pin {
+        background: none;
+        border: none;
+    }
+
+    .map-pin__badge {
+        margin-inline: auto;
+        width: max-content;
+        border-radius: 9999px;
+        background: var(--color-accent);
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.3;
+        color: #fff;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    }
+
+    .map-pin__stem {
+        margin: 0 auto;
+        height: 24px;
+        width: 3px;
+        border-radius: 2px;
+        background: var(--color-accent);
     }
 }
