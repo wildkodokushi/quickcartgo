@@ -1,52 +1,29 @@
-import type { Users } from "../types/types";
-import { BASE_URL } from "./api";
+import type { AuthResponse, AuthUser } from '../types/types'
+import { apiRequest } from './http'
 
-type RoleType = 'admin' | 'moderator' | 'user'
-
-export type AuthUser = Users & {
-    accessToken: string
-    refreshToken: string
-    role: RoleType
+export type RegisterPayload = {
+    firstname: string
+    lastname: string
+    username: string
+    password: string
 }
 
-export async function loginUser(username: string, password: string): Promise<AuthUser> {
-    const res = await fetch(`${BASE_URL}/auth/login`, {
+export function loginUser(username: string, password: string): Promise<AuthResponse> {
+    return apiRequest<AuthResponse>('/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+        auth: false,
+        body: { username, password },
     })
-
-    if (!res.ok) {
-        throw new Error(`ERROR: ${res.status}`)
-    }
-
-    return res.json()
 }
 
-export async function getMe(token: string): Promise<Users> {
-    const res = await fetch(`${BASE_URL}/auth/me`, {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${token}` },
-        credentials: 'include'
-    })
-
-    if (!res.ok) {
-        throw new Error(`ERROR: ${res.status}`)
-    }
-
-    return res.json()
-}
-
-export async function registerUser(user: Users): Promise<Users> {
-    const res = await fetch(`${BASE_URL}/users/add`, {
+export function registerUser(payload: RegisterPayload): Promise<AuthResponse> {
+    return apiRequest<AuthResponse>('/auth/register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(user)
+        auth: false,
+        body: payload,
     })
+}
 
-    if (!res.ok) {
-        throw new Error(`ERROR: ${res.status}`)
-    }
-
-    return res.json()
+export function getMe(): Promise<AuthUser> {
+    return apiRequest<AuthUser>('/auth/me')
 }
