@@ -1,28 +1,30 @@
-import { create } from "zustand";
-import type { AuthUser } from "../api/auth";
-import { persist } from "zustand/middleware";
+import { create } from "zustand"
+import { persist } from "zustand/middleware"
+import type { AuthResponse, AuthUser } from "../types/types"
 
 interface AuthState {
     user: AuthUser | null
     token: string | null
-    login: (user: AuthUser) => void
+    login: (response: AuthResponse) => void
     logout: () => void
 }
 
-export const useAuthStore = create<AuthState>() (
+export const useAuthStore = create<AuthState>()(
     persist(
         (set) => ({
             user: null,
             token: null,
 
-            login: (user) => set({ user, token: user.accessToken }),
+            login: ({ user, accessToken }) => set({ user, token: accessToken }),
 
-            logout: () => set({ user: null, token: null})
+            logout: () => set({ user: null, token: null }),
         }),
 
         {
-            name: 'auth-storage'
+            name: 'auth-storage',
+            version: 2,
+            partialize: (state) => ({ user: state.user, token: state.token }),
+            migrate: () => ({ user: null, token: null }) as unknown as AuthState,
         }
-
     )
 )

@@ -1,41 +1,39 @@
+import { Link, useLocation } from "react-router"
 import Search from "../components/Search"
 import { Button } from "../components/Button"
 import Logo from "../components/Logo"
-import { useNavigate } from "react-router"
 import { useAuthStore } from "../store/useAuthStore"
-import { useUiStore } from "../store/useUiStore"
+import { useOverlay } from "../hooks/useOverlay"
 
 export default function Header() {
-    const isAuth = useAuthStore((state) => state.user)
-    const openProfile = useUiStore((state) => state.openProfile)
-    
-    const navigate = useNavigate()
+    const isAuth = useAuthStore((state) => Boolean(state.user))
+
+    const { open, search } = useOverlay()
+    const { pathname } = useLocation()
+
+    const isAdminArea = pathname.startsWith('/admin')
 
     return (
         <header className="sticky top-0 z-40 bg-white rounded-b-2xl">
-            <div className="app-grid items-center px-4 py-2.5">
+            <div className="app-grid app-grid--header items-center px-4 py-2.5">
                 <Logo />
-                <Search />
-                <div className="h-14 hidden xl:flex items-center justify-end gap-2">
-                    <Button
-                        onClick={isAuth ? openProfile : () => navigate('/login')}
-                        variant={isAuth ? "primary" : "secondary"}
-                        className={`
-                            px-5 h-full text-sm font-semibold w-full
-                            ${isAuth ? 'text-black' : 'text-white'}    
-                        `}
-                    >
-                        {isAuth ? 'Профиль' : 'Войти'}
-                    </Button>
-                    {isAuth && (
+                {isAdminArea ? <span /> : <Search />}
+                <div className="flex h-14 items-center justify-end gap-2">
+                    {isAuth ? (
                         <Button
-                            variant='primary'
-                            className="h-full rounded-full aspect-square flex justify-center items-center"
+                            onClick={() => open('/profile')}
+                            variant="primary"
+                            className="w-full h-full shrink-0 px-5 text-sm font-semibold text-black"
                         >
-                            <span className="bg-black/70 text-white rounded-full w-7 aspect-square flex justify-center text-sm">
-                                ...
-                            </span>
+                            Профиль
                         </Button>
+                    ) : (
+                        <Link
+                            to={{ pathname: '/login', search }}
+                            className="flex w-full h-full shrink-0 justify-center items-center rounded-full bg-accent px-5 font-semibold text-white transition-colors hover:bg-accent-dark"
+                        >
+                            Войти
+                        </Link>
                     )}
                 </div>
             </div>

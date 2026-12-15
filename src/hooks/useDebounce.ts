@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 
-export default function<T>(value: T, delay: 400) {
-    const [debaunceValue, setDebaunceValue] = useState<T>(value)
+export default function useDebounce<T>(value: T, delay = 400) {
+    const [debouncedValue, setDebouncedValue] = useState<T>(value)
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            setDebaunceValue(value)
+            setDebouncedValue(value)
         }, delay)
 
         return () => {
@@ -13,5 +13,5 @@ export default function<T>(value: T, delay: 400) {
         }
     }, [value, delay])
 
-    return debaunceValue
+    return debouncedValue
 }

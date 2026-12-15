@@ -1,28 +1,31 @@
-import { create } from "zustand";
-import type { CartProduct, Order, OrderComposition } from "../types/types";
-import { persist } from "zustand/middleware";
+import { create } from "zustand"
+import { persist } from "zustand/middleware"
+import type { CartProduct, OrderComposition } from "../types/types"
 
-interface OrderState {
+export interface OrderState {
     composition: OrderComposition
-    orders: Order[]
     updateItem: (product: CartProduct, count: number) => void
-    removeItem: (product: number) => void
+    removeItem: (productId: number) => void
     clearComposition: () => void
-    createOrder: () => void
 }
 
-export const useOrderStore = create<OrderState>() (
+const withoutItem = (composition: OrderComposition, productId: number): OrderComposition => {
+    const next = { ...composition }
+
+    delete next[productId]
+
+    return next
+}
+
+export const useOrderStore = create<OrderState>()(
     persist(
         (set) => ({
             composition: {},
-            orders: [],
 
-            updateItem: (product, count) => 
+            updateItem: (product, count) =>
                 set((state) => {
-                    if(count <= 0) {
-                        const { [product.id]: _, ...rest } = state.composition
-
-                        return { composition: rest }
+                    if (count <= 0) {
+                        return { composition: withoutItem(state.composition, product.id) }
                     }
 
                     return {
@@ -33,52 +36,30 @@ export const useOrderStore = create<OrderState>() (
                                 title: product.title,
                                 price: product.price,
                                 stock: product.stock,
-                                image: product.images?.[0] || product.image || '',
+                                image: product.image ?? '',
                                 count
                             }
                         }
                     }
                 }),
 
-            removeItem: (productId) => 
-                set((state) => {
-                    const { [productId]: _, ...rest } = state.composition
+            removeItem: (productId) =>
+                set((state) => ({ composition: withoutItem(state.composition, productId) })),
 
-                    return { composition: rest }
-                }),
-
-            clearComposition: () => {
-                alert('Все товары исчезнут из корзины, вы уверенны?')
-                set({ composition: {} })
-            },
-
-            createOrder: () => 
-                set((state) => {
-                    const itemsList = Object.values(state.composition)
-
-                    if(itemsList.length === 0) return state
-
-                    const totalPrice = itemsList.reduce(
-                        (sum, item) => sum + item.price * item.count,
-                        0
-                    )
-
-                    const newOrder: Order = {
-                        id: crypto.randomUUID(),
-                        createdAt: new Date().toISOString(),
-                        items: itemsList,
-                        totalPrice
-                    }
-
-                    return {
-                        orders: [newOrder, ...state.orders],
-                        composition: {}
-                    }
-                }),
+            clearComposition: () => set({ composition: {} }),
         }),
 
         {
-            name: 'order-storage'
+            name: 'order-storage',
+            version: 2,
+            partialize: (state) => ({ composition: state.composition }),
+            migrate: () => ({ composition: {} }) as unknown as OrderState,
         }
     )
 )
+
+export const selectTotalPrice = (state: OrderState) =>
+    Object.values(state.composition).reduce((sum, item) => sum + item.price * item.count, 0)
+
+export const selectTotalCount = (state: OrderState) =>
+    Object.values(state.composition).reduce((sum, item) => sum + item.count, 0)
