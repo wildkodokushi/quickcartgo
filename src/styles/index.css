@@ -123,13 +123,42 @@
         background-color: #fff;
     }
 
+    .map-pin-anchor {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 600;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+    }
+
     .map-pin {
-        background: none;
-        border: none;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateX(-50%);
+        transition: bottom 0.15s ease-out;
+    }
+
+    .map-pin[data-moving="true"] {
+        bottom: 10px;
+    }
+
+    .map-pin__dot {
+        position: absolute;
+        left: -5px;
+        top: -2px;
+        width: 10px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgb(0 0 0 / 0.25);
     }
 
     .map-pin__badge {
-        margin-inline: auto;
         width: max-content;
         border-radius: 9999px;
         background: var(--color-accent);
