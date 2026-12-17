@@ -4,12 +4,14 @@ import Drawer from "../components/Drawer"
 import Counter from "../components/Counter"
 import Image from "../components/Image"
 import Loader from "../ui/Loader"
+import { Swiper, SwiperSlide} from "swiper/react"
 import { getProductById, type ProductsPage } from "../api/catalog"
 import { useOrderStore } from "../store/useOrderStore"
 import { useOverlay } from "../hooks/useOverlay"
 import { categoryLabel } from "../lib/categories"
 import { finalPrice, formatPrice } from "../lib/price"
 import type { Product, ProductPreview } from "../types/types"
+import 'swiper/css'
 
 export default function ProductDrawer() {
     const { id } = useParams()
@@ -66,17 +68,21 @@ export default function ProductDrawer() {
                                 </span>
                             </div>
                         )}
-                        <ul className={`grid gap-2 ${product.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                        <Swiper 
+                            className={`grid gap-2 ${product.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}
+                            slidesPerView={1}
+                            spaceBetween={50}
+                        >
                             {product.images.map((image) => (
-                                <li key={image} className="group aspect-square rounded-2xl bg-white p-3">
+                                <SwiperSlide key={image} className="group aspect-square rounded-2xl bg-white p-3">
                                     <Image
                                         src={image}
                                         alt={product.title}
                                         title={product.title}
                                     />
-                                </li>
+                                </SwiperSlide>
                             ))}
-                        </ul>
+                        </Swiper>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
