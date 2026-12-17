@@ -32,12 +32,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     if (!res.ok) {
         let message = `Ошибка ${res.status}`
 
-        try {
-            const data = await res.json()
-            if (data?.error) message = data.error
-        } catch {
-            
-        }
+        const data = await res.json().catch(() => null)
+
+        if (data?.error) message = data.error
 
         if (res.status === 401 && auth && token) {
             useAuthStore.getState().logout()
