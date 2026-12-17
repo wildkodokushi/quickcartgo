@@ -1,6 +1,6 @@
-import { useEffect } from "react"
-import { divIcon } from "leaflet"
-import { MapContainer, Marker, TileLayer, ZoomControl, useMap, useMapEvents } from "react-leaflet"
+import { useEffect, useRef, useState } from "react"
+import { latLng, type LatLng } from "leaflet"
+import { MapContainer, TileLayer, ZoomControl, useMap, useMapEvents } from "react-leaflet"
 import "leaflet/dist/leaflet.css"
 import { DELIVERY_MINUTES } from "../../config"
 
@@ -9,50 +9,81 @@ export type LatLon = [number, number]
 type AddressMapProps = {
     center: LatLon
     zoom: number
-    marker: LatLon | null
+    showPin?: boolean
+    zoomPosition?: 'bottomright' | 'topright'
     onPick: (lat: number, lon: number) => void
 }
 
-// divIcon вместо картинки: стандартные иконки Leaflet ломаются при сборке через Vite
-const pinIcon = divIcon({
-    className: 'map-pin',
-    html: `<div class="map-pin__badge">${DELIVERY_MINUTES} минут</div><div class="map-pin__stem"></div>`,
-    iconSize: [96, 54],
-    iconAnchor: [48, 54],
-})
+// Движение меньше этого порога (например, просто зум) адрес заново не запрашивает
+const PICK_THRESHOLD_METERS = 5
 
-function ClickHandler({ onPick }: Pick<AddressMapProps, 'onPick'>) {
-    useMapEvents({
-        click: (e) => onPick(e.latlng.lat, e.latlng.lng),
-    })
+type TrackerProps = Pick<AddressMapProps, 'center' | 'zoom' | 'onPick'>
 
-    return null
-}
-
-function ViewController({ center, zoom }: Pick<AddressMapProps, 'center' | 'zoom'>) {
+function CenterTracker({ center, zoom, onPick }: TrackerProps) {
     const map = useMap()
     const [lat, lon] = center
+    const lastPicked = useRef<LatLng>(latLng(lat, lon))
 
     useEffect(() => {
+        lastPicked.current = latLng(lat, lon)
         map.flyTo([lat, lon], zoom, { duration: 0.6 })
     }, [map, lat, lon, zoom])
 
-    // контейнер появляется вместе с анимацией модалки, поэтому размер нужно пересчитать
     useEffect(() => {
         const timer = setTimeout(() => map.invalidateSize(), 350)
 
         return () => clearTimeout(timer)
     }, [map])
 
+    useMapEvents({
+        click: (e) => map.panTo(e.latlng),
+        moveend: () => {
+            const current = map.getCenter()
+
+            if (map.distance(lastPicked.current, current) < PICK_THRESHOLD_METERS) return
+
+            lastPicked.current = current
+            onPick(current.lat, current.lng)
+        },
+    })
+
     return null
 }
 
-export default function AddressMap({ center, zoom, marker, onPick }: AddressMapProps) {
+function CenterPin() {
+    const [isMoving, setIsMoving] = useState(false)
+
+    useMapEvents({
+        movestart: () => setIsMoving(true),
+        moveend: () => setIsMoving(false),
+    })
+
+    return (
+        <div className="map-pin-anchor">
+            <div className="map-pin" data-moving={isMoving}>
+                <div className="map-pin__badge">{DELIVERY_MINUTES} минут</div>
+                <div className="map-pin__stem" />
+            </div>
+            <div className="map-pin__dot" />
+        </div>
+    )
+}
+
+export default function AddressMap({
+    center,
+    zoom,
+    showPin = true,
+    zoomPosition = 'bottomright',
+    onPick
+}: AddressMapProps) {
     return (
         <MapContainer
             center={center}
             zoom={zoom}
             zoomControl={false}
+            scrollWheelZoom="center"
+            doubleClickZoom="center"
+            touchZoom="center"
             className="h-full w-full"
         >
             <TileLayer
@@ -60,23 +91,9 @@ export default function AddressMap({ center, zoom, marker, onPick }: AddressMapP
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors'
                 maxZoom={19}
             />
-            <ZoomControl position="bottomright" />
-            <ViewController center={center} zoom={zoom} />
-            <ClickHandler onPick={onPick} />
-
-            {marker && (
-                <Marker
-                    position={marker}
-                    icon={pinIcon}
-                    draggable
-                    eventHandlers={{
-                        dragend: (e) => {
-                            const { lat, lng } = e.target.getLatLng()
-                            onPick(lat, lng)
-                        },
-                    }}
-                />
-            )}
+            <ZoomControl position={zoomPosition} />
+            <CenterTracker center={center} zoom={zoom} onPick={onPick} />
+            {showPin && <CenterPin />}
         </MapContainer>
     )
 }

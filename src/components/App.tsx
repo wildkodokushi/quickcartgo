@@ -4,6 +4,7 @@ import Header from "../layout/Header"
 import Filter from "./Filter"
 import CartPanel from "./CartPanel"
 import ProductsPage from "./ProductsPage"
+import MapPanelLazy from "./address/MapPanelLazy"
 import { getMe } from "../api/auth"
 import { useAuthStore } from "../store/useAuthStore"
 import { Button } from "./Button"
@@ -55,7 +56,7 @@ export default function App() {
                                 )}
                             </Button>
                         </main>
-                        <CartPanel />
+                        {token ? <CartPanel /> : <MapPanelLazy />}
                     </div>
                     <Outlet />
                 </>

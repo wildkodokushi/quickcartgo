@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
+import { useLocation } from "react-router"
 import Modal from "../Modal"
 import { Button } from "../Button"
 import TextField from "../../ui/TextField"
@@ -10,7 +11,7 @@ import { POPULAR_CITIES } from "../../lib/cities"
 import { DEFAULT_MAP_CENTER } from "../../config"
 import useDebounce from "../../hooks/useDebounce"
 import { useOverlay } from "../../hooks/useOverlay"
-import { useDeliveryStore } from "../../store/useDeliveryStore"
+import { emptyAddress, useDeliveryStore } from "../../store/useDeliveryStore"
 import type { DeliveryAddress } from "../../types/types"
 
 type Step = 'city' | 'details'
@@ -22,12 +23,15 @@ type View = {
 
 export default function AddressModal() {
     const { close } = useOverlay()
+    const location = useLocation()
 
     const savedAddress = useDeliveryStore((state) => state.address)
     const setAddress = useDeliveryStore((state) => state.setAddress)
 
     const [draft, setDraft] = useState<DeliveryAddress>(savedAddress)
-    const [step, setStep] = useState<Step>(savedAddress.city ? 'details' : 'city')
+    const [step, setStep] = useState<Step>(
+        location.state?.step === 'city' || !savedAddress.city ? 'city' : 'details'
+    )
     const [cityQuery, setCityQuery] = useState('')
     const [isTyping, setIsTyping] = useState(false)
     const [isResolving, setIsResolving] = useState(false)
@@ -35,7 +39,7 @@ export default function AddressModal() {
 
     const [view, setView] = useState<View>(() =>
         savedAddress.lat !== null && savedAddress.lon !== null
-            ? { center: [savedAddress.lat, savedAddress.lon], zoom: 17 }
+            ? { center: [savedAddress.lat, savedAddress.lon], zoom: savedAddress.street ? 17 : 12 }
             : { center: DEFAULT_MAP_CENTER, zoom: 10 }
     )
 
@@ -69,12 +73,11 @@ export default function AddressModal() {
 
     const cities = cityQuery.trim().length >= 2 ? (foundCities ?? []) : POPULAR_CITIES
 
-    const marker: LatLon | null =
-        step === 'details' && draft.lat !== null && draft.lon !== null
-            ? [draft.lat, draft.lon]
-            : null
-
     const pickCity = (city: City) => {
+        if (!savedAddress.street) {
+            setAddress({ ...emptyAddress, city: city.name, lat: city.lat, lon: city.lon })
+        }
+
         setDraft((prev) => ({
             ...prev,
             city: city.name,
@@ -179,7 +182,7 @@ export default function AddressModal() {
                         <AddressMap
                             center={view.center}
                             zoom={view.zoom}
-                            marker={marker}
+                            showPin={step === 'details'}
                             onPick={handleMapPick}
                         />
                     </div>
