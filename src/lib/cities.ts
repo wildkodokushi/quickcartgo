@@ -17,3 +17,5 @@ export const POPULAR_CITIES: City[] = [
     { name: 'Челябинск', label: 'Челябинск', lat: 55.1644, lon: 61.4368 },
     { name: 'Омск', label: 'Омск', lat: 54.9885, lon: 73.3242 },
 ]
+
+export const DEFAULT_CITY: City = POPULAR_CITIES[0]
