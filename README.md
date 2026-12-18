@@ -1,5 +1,5 @@
 <div align="left">
-    <img alt="Логотип: розовый пакет для покупок и надпись wildkodokushi" src="public/logo.png" width="320">
+    <img alt="Логотип: розовый пакет для покупок и надпись wildkodokushi" src="public/logo.png" width="100%">
 
 <h1>Quick Cart Go</h1>
 
@@ -97,3 +97,7 @@ npm run dev
 - [Самокат](https://samokat.ru): референс дизайна интерфейса. Проект с ним не связан.
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) и его участники: данные карты и геокодер. Карту рисует [Leaflet](https://leafletjs.com).
 - [DummyJSON](https://dummyjson.com): каталог товаров.
+
+## License
+
+[MIT LICENSE](./LICENSE)
