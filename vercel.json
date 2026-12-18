@@ -7,8 +7,9 @@
       "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     },
     "server": {
-      "root": "server",
-      "runtime": "go"
+        "root": "server",
+        "runtime": "go",
+        "entrypoint": "main.go"
     }
   },
   "rewrites": [
