@@ -46,7 +46,7 @@ func loadConfig() Config {
 	}
 
 	return Config{
-		Addr:           env("ADDR", ":8080"),
+		Addr:           env("ADDR", ":"+env("PORT", "8080")),
 		DatabaseURL:    dbURL,
 		JWTSecret:      []byte(secret),
 		TokenTTL:       time.Duration(envInt("TOKEN_TTL_HOURS", 24*7)) * time.Hour,
